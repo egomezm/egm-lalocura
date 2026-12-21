@@ -52,16 +52,52 @@ export function SettingsPage() {
           max={120}
           onChange={(n) => update({ timerMinutes: n })}
         />
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h3 className="text-xl font-bold">Microphone</h3>
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={settings.micEnabled}
+            onChange={(e) => update({ micEnabled: e.target.checked })}
+          />
+          <span>
+            Listen during Presentation (sound is measured, never recorded)
+          </span>
+        </label>
         <label className="flex items-center justify-between gap-4">
-          <span>Microphone sensitivity ({settings.micSensitivity})</span>
+          <span>Sensitivity ({settings.micSensitivity})</span>
           <input
             type="range"
             min={0}
             max={100}
+            aria-label="Microphone sensitivity"
             value={settings.micSensitivity}
             onChange={(e) => update({ micSensitivity: Number(e.target.value) })}
           />
         </label>
+        <NumberField
+          label="Seconds of loud noise before the % drops"
+          value={settings.micLoudSeconds}
+          min={1}
+          max={60}
+          onChange={(n) => update({ micLoudSeconds: n })}
+        />
+        <NumberField
+          label="Seconds of quiet before the % rises"
+          value={settings.micQuietSeconds}
+          min={1}
+          max={120}
+          onChange={(n) => update({ micQuietSeconds: n })}
+        />
+        <NumberField
+          label="Quiet reward (points)"
+          value={settings.micQuietStep}
+          min={0}
+          max={20}
+          onChange={(n) => update({ micQuietStep: n })}
+        />
       </section>
 
       <section className="flex flex-col gap-3">

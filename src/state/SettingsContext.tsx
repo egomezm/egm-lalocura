@@ -4,7 +4,11 @@ import { getPersistPref, load, save, setPersistPref } from './storage'
 
 export interface Settings {
   timerMinutes: number
+  micEnabled: boolean
   micSensitivity: number
+  micLoudSeconds: number
+  micQuietSeconds: number
+  micQuietStep: number
   startPercent: number
   positiveStep: number
   negativeStep: number
@@ -19,7 +23,11 @@ export interface Settings {
 // eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_SETTINGS: Settings = {
   timerMinutes: 10,
+  micEnabled: true,
   micSensitivity: 50,
+  micLoudSeconds: 3,
+  micQuietSeconds: 10,
+  micQuietStep: 1,
   startPercent: 50,
   positiveStep: 5,
   negativeStep: 5,

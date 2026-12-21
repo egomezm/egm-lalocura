@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useMicrophone } from '../audio/useMicrophone'
 import { ClassroomScene } from '../components/ClassroomScene'
+import { MicMeter } from '../components/MicMeter'
 import { PercentBadge } from '../components/PercentBadge'
 import { useLaLocura } from '../state/LaLocuraContext'
 import { useSettings } from '../state/SettingsContext'
@@ -38,6 +40,17 @@ export function Presentation() {
     setFeedback({ kind, id: Date.now() })
   }
 
+  const mic = useMicrophone({
+    enabled: settings.micEnabled,
+    sensitivity: settings.micSensitivity,
+    limits: {
+      loudMs: settings.micLoudSeconds * 1000,
+      quietMs: settings.micQuietSeconds * 1000,
+    },
+    onLoud: () => act('bad'),
+    onQuiet: () => adjust(settings.micQuietStep),
+  })
+
   const btn =
     'absolute rounded-3xl px-6 py-5 text-2xl font-extrabold shadow-lg active:scale-95 '
   const good = btn + 'bg-green-400 text-green-950 hover:bg-green-300 '
@@ -64,8 +77,15 @@ export function Presentation() {
       <div className="absolute left-1/2 top-6 -translate-x-1/2">
         <PercentBadge />
       </div>
+      <div className="absolute left-1/2 top-[4.5rem] -translate-x-1/2">
+        <MicMeter
+          status={mic.status}
+          level={mic.level}
+          sensitivity={settings.micSensitivity}
+        />
+      </div>
       {done && (
-        <div className="absolute left-1/2 top-16 -translate-x-1/2 rounded-full bg-white/90 px-6 py-2 text-xl font-bold">
+        <div className="absolute left-1/2 top-28 -translate-x-1/2 rounded-full bg-white/90 px-6 py-2 text-xl font-bold">
           Time&apos;s up!
         </div>
       )}
