@@ -5,7 +5,6 @@ La Locura: a classroom feedback and engagement tool for first-grade classrooms. 
 ## Develop
 
 ```
-cp .env.example .env   # set VITE_API_BASE_URL
 npm install
 npm run dev
 ```
@@ -16,4 +15,4 @@ npm run dev
 
 ## Deploy
 
-Static bundle in `dist/`, base path `/` (custom domain `lalocura.egmzone.com`, via `public/CNAME`; DNS: CNAME `lalocura` → `egomezm.github.io`), hash routing (no SPA fallback needed). Pushes to `main` deploy to GitHub Pages via Actions; set the `VITE_API_BASE_URL` repository variable and enable Pages with source "GitHub Actions".
+Static bundle in `dist/`, base path `/` (custom domain `lalocura.egmzone.com`, via `public/CNAME`; DNS: CNAME `lalocura` → `egomezm.github.io`), hash routing (no SPA fallback needed). Pushes to `main` deploy to GitHub Pages via Actions; Pages is enabled with source "GitHub Actions".

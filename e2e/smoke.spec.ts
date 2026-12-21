@@ -1,14 +1,18 @@
 import { test, expect } from '@playwright/test'
 
-test('classroom board gives feedback', async ({ page }) => {
+test('landing leads to hub with all sections and percent', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByRole('heading', { name: 'La Locura' })).toBeVisible()
-  const first = page.getByTestId('student-card').first()
-  await first.getByRole('button', { name: /quiet/i }).click()
-  await expect(first.getByTestId('score')).toHaveText('1')
+  await expect(
+    page.getByRole('heading', { name: 'Welcome to La Locura' }),
+  ).toBeVisible()
+  await page.getByRole('link', { name: /let's go/i }).click()
+  for (const name of ['Presentation', 'Randomizer', 'Students', 'Settings']) {
+    await expect(page.getByRole('link', { name })).toBeVisible()
+  }
+  await expect(page.getByTestId('percent')).toHaveText(/50%/)
 })
 
-test('deep link via hash route works', async ({ page }) => {
-  await page.goto('./#/about')
-  await expect(page.getByRole('heading', { name: 'About' })).toBeVisible()
+test('hash deep link works', async ({ page }) => {
+  await page.goto('./#/randomizer')
+  await expect(page.getByRole('heading', { name: 'Randomizer' })).toBeVisible()
 })
