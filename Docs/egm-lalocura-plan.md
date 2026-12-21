@@ -78,7 +78,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 - PWA: installable and offline after first load
 - Storage: sessionStorage by default; optional localStorage/cookies (teacher-controlled, max 3 months)
 - Microphone: Web Audio API with configurable sensitivity thresholds
-- Excel parsing: SheetJS (or similar lightweight library)
+- Excel parsing: read-excel-file (.xlsx, lightweight; chosen over SheetJS for a maintained npm package)
 - Animations: CSS plus a lightweight library (Motion One or GSAP)
 - Quality: ESLint, Prettier, Playwright e2e
 - CI/CD: GitHub Actions build + deploy to Pages
@@ -93,4 +93,4 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.2.0). Branches: `main`, `feature/<name>`.
+Major.Minor.Patch, shown in the footer (current 0.3.0). Branches: `main`, `feature/<name>`.
