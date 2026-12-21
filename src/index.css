@@ -5,3 +5,44 @@
 body {
   @apply bg-yellow-50 text-gray-900;
 }
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.anim-slide-in {
+  animation: slide-in 0.4s ease-out forwards;
+}
+
+.anim-pop {
+  animation: pop 1.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-slide-in,
+  .anim-pop {
+    animation-duration: 0.01s;
+  }
+}

@@ -4,6 +4,7 @@ import { PercentBadge } from './components/PercentBadge'
 import { ComingSoon } from './pages/ComingSoon'
 import { Hub } from './pages/Hub'
 import { Landing } from './pages/Landing'
+import { Presentation } from './pages/Presentation'
 import { SettingsPage } from './pages/Settings'
 import { UploadPage } from './pages/Upload'
 import { LaLocuraProvider } from './state/LaLocuraContext'
@@ -27,10 +28,7 @@ export default function App() {
                 <Routes>
                   <Route path="/" element={<Landing />} />
                   <Route path="/hub" element={<Hub />} />
-                  <Route
-                    path="/presentation"
-                    element={<ComingSoon title="Presentation" />}
-                  />
+                  <Route path="/presentation" element={<Presentation />} />
                   <Route
                     path="/randomizer"
                     element={<ComingSoon title="Randomizer" />}
