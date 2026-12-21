@@ -129,3 +129,28 @@ test('duck spots can be changed in Settings', async ({ page }) => {
   await page.getByRole('link', { name: 'Randomizer' }).click()
   await expect(page.getByTestId('slot-duck')).toHaveCount(5)
 })
+
+test('Try again closes the reveal right away and gives the turn to that student', async ({
+  page,
+}) => {
+  await page.clock.install()
+  await page.addInitScript(() => {
+    Math.random = () => 0.3
+  })
+  await seed(page, ['1'])
+  await page.goto('./#/randomizer')
+  await page.getByRole('button', { name: 'Spin' }).click()
+  await page.clock.fastForward(4000)
+  await expect(page.getByTestId('reveal')).toBeVisible()
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.getByTestId('reveal')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Spin' })).toBeEnabled()
+  await expect(page.getByTestId('slot-student').nth(1)).toHaveAttribute(
+    'data-picked',
+    'true',
+  )
+  await page.clock.fastForward(6000)
+  await expect(
+    page.getByText('2 of 4 students left', { exact: false }),
+  ).toBeVisible()
+})

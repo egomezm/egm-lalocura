@@ -64,6 +64,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 - Already-selected students stay visible but grayed out and are never landed on
 - La Locura sections: a fixed number (0–5, default 2, set in Settings) spread evenly around the wheel
 - 5-second celebration, then auto-reset; single Spin button
+- A "Try again" button on the reveal skips the wait and returns to the wheel
 
 **Visual feedback language**
 
@@ -93,4 +94,4 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.6.1). Branches: `main`, `feature/<name>`.
+Major.Minor.Patch, shown in the footer (current 0.6.2). Branches: `main`, `feature/<name>`.

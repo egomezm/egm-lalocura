@@ -46,14 +46,20 @@ export function Randomizer() {
     setPhase('spinning')
     timers.current = [
       setTimeout(() => setPhase('reveal'), SPIN_MS),
-      setTimeout(() => {
-        if (chosen.kind === 'student')
-          setPickedIds((ids) => [...ids, chosen.id])
-        setResult(null)
-        setRotation(0)
-        setPhase('idle')
-      }, SPIN_MS + REVEAL_MS),
+      setTimeout(() => finish(chosen), SPIN_MS + REVEAL_MS),
     ]
+  }
+
+  function finish(chosen: Slot | null) {
+    timers.current.forEach(clearTimeout)
+    timers.current = []
+    if (chosen?.kind === 'student') {
+      const id = chosen.id
+      setPickedIds((ids) => (ids.includes(id) ? ids : [...ids, id]))
+    }
+    setResult(null)
+    setRotation(0)
+    setPhase('idle')
   }
 
   if (students.length === 0)
@@ -140,6 +146,12 @@ export function Randomizer() {
               </p>
             </>
           )}
+          <button
+            onClick={() => finish(result)}
+            className="mt-4 rounded-full bg-white px-10 py-3 text-2xl font-bold text-purple-700"
+          >
+            Try again
+          </button>
         </div>
       )}
     </div>
