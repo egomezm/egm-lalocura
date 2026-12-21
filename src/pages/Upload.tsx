@@ -51,6 +51,13 @@ export function UploadPage() {
           aria-label="Roster file"
           onChange={(e) => onFile(e.target.files?.[0])}
         />
+        <a
+          href={`${import.meta.env.BASE_URL}sample-roster.xlsx`}
+          download
+          className="underline"
+        >
+          Download an example spreadsheet
+        </a>
         {error && (
           <p role="alert" className="text-red-700">
             {error}
