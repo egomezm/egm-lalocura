@@ -6,7 +6,7 @@ La Locura is a web-based classroom feedback and engagement tool for first-grade 
 
 - Vite + React + TypeScript, Tailwind CSS, React Router (hash routing)
 - State: React state/context only; data via plain `fetch` (`src/api/client.ts`)
-- Static bundle hosted on GitHub Pages at `/egm-lalocura/`
+- Static bundle hosted on GitHub Pages at https://lalocura.egmzone.com (base `/`)
 - Quality: ESLint, Prettier, Playwright e2e
 - CI/CD: GitHub Actions builds and deploys to Pages
 

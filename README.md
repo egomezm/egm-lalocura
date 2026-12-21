@@ -16,4 +16,4 @@ npm run dev
 
 ## Deploy
 
-Static bundle in `dist/`, base path `/egm-lalocura/`, hash routing (no SPA fallback needed). Pushes to `main` deploy to GitHub Pages via Actions; set the `VITE_API_BASE_URL` repository variable and enable Pages with source "GitHub Actions".
+Static bundle in `dist/`, base path `/` (custom domain `lalocura.egmzone.com`, via `public/CNAME`; DNS: CNAME `lalocura` → `egomezm.github.io`), hash routing (no SPA fallback needed). Pushes to `main` deploy to GitHub Pages via Actions; set the `VITE_API_BASE_URL` repository variable and enable Pages with source "GitHub Actions".
