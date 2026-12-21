@@ -94,4 +94,4 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.6.2). Branches: `main`, `feature/<name>`.
+Major.Minor.Patch, shown in the footer (current 0.6.3). Commits go straight to `main` (no branches or PRs).

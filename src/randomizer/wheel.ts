@@ -2,7 +2,7 @@ export type Slot =
   | { kind: 'student'; id: string; name: string; picked: boolean }
   | { kind: 'duck' }
 
-export const MAX_DUCKS = 5
+const MAX_DUCKS = 5
 
 export function buildSlots(
   students: { id: string; preferredName: string }[],

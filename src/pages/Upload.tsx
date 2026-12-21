@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { readSheet } from 'read-excel-file/browser'
 import { useStudents } from '../state/StudentsContext'
 import { buildStudents, detectNameColumn, type Row } from '../state/roster'
 
@@ -19,6 +18,7 @@ export function UploadPage() {
     if (!file) return
     setError('')
     try {
+      const { readSheet } = await import('read-excel-file/browser')
       const data = (await readSheet(file)) as Row[]
       if (data.length < 2)
         throw new Error(

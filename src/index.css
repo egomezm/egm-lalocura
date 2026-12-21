@@ -40,13 +40,6 @@ body {
   animation: pop 1.6s ease-out forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .anim-slide-in,
-  .anim-pop {
-    animation-duration: 0.01s;
-  }
-}
-
 @keyframes pop-stay {
   0% {
     transform: scale(0.3);
@@ -64,4 +57,12 @@ body {
 
 .anim-pop-stay {
   animation: pop-stay 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-slide-in,
+  .anim-pop,
+  .anim-pop-stay {
+    animation-duration: 0.01s;
+  }
 }
