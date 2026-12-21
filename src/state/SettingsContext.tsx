@@ -23,7 +23,7 @@ export interface Settings {
 // eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_SETTINGS: Settings = {
   timerMinutes: 10,
-  micEnabled: true,
+  micEnabled: false,
   micSensitivity: 50,
   micLoudSeconds: 3,
   micQuietSeconds: 10,

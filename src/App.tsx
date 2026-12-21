@@ -1,10 +1,10 @@
 import { HashRouter, Link, Route, Routes } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { PercentBadge } from './components/PercentBadge'
-import { ComingSoon } from './pages/ComingSoon'
 import { Hub } from './pages/Hub'
 import { Landing } from './pages/Landing'
 import { Presentation } from './pages/Presentation'
+import { Randomizer } from './pages/Randomizer'
 import { SettingsPage } from './pages/Settings'
 import { UploadPage } from './pages/Upload'
 import { LaLocuraProvider } from './state/LaLocuraContext'
@@ -29,10 +29,7 @@ export default function App() {
                   <Route path="/" element={<Landing />} />
                   <Route path="/hub" element={<Hub />} />
                   <Route path="/presentation" element={<Presentation />} />
-                  <Route
-                    path="/randomizer"
-                    element={<ComingSoon title="Randomizer" />}
-                  />
+                  <Route path="/randomizer" element={<Randomizer />} />
                   <Route path="/upload" element={<UploadPage />} />
                   <Route path="/settings" element={<SettingsPage />} />
                 </Routes>

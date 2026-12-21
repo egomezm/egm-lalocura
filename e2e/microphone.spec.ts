@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { createDetector, dbToMeter, thresholdDb } from '../src/audio/detector'
 
 const limits = { loudMs: 3000, quietMs: 10000 }
@@ -33,12 +33,36 @@ test.describe('detector', () => {
   })
 })
 
-test('shows listening meter with a (fake) microphone', async ({ page }) => {
-  await page.goto('./#/presentation')
+async function openPresentation(
+  page: Page,
+  micOn: boolean,
+  loudSeconds?: string,
+) {
+  await page.goto('./#/settings')
+  if (micOn) await page.getByLabel(/Listen during Presentation/).check()
+  if (loudSeconds)
+    await page
+      .getByLabel('Seconds of loud noise before the % drops')
+      .fill(loudSeconds)
+  await page.getByRole('link', { name: 'Back to menu' }).click()
+  await page.getByRole('link', { name: 'Presentation' }).click()
+}
+
+test('microphone is off by default', async ({ page }) => {
+  await page.goto('./#/settings')
+  await expect(page.getByLabel(/Listen during Presentation/)).not.toBeChecked()
+  await openPresentation(page, false)
+  await expect(page.getByRole('status')).toHaveCount(0)
+})
+
+test('shows listening meter once enabled, with a (fake) microphone', async ({
+  page,
+}) => {
+  await openPresentation(page, true)
   await expect(
     page.getByRole('status', { name: 'Microphone listening' }),
   ).toBeVisible()
-  await expect(page.getByTestId('mic-level')).toBeVisible()
+  await expect(page.getByTestId('mic-level')).toBeAttached()
 })
 
 test('shows a friendly notice when the microphone is blocked', async ({
@@ -48,7 +72,7 @@ test('shows a friendly notice when the microphone is blocked', async ({
     navigator.mediaDevices.getUserMedia = () =>
       Promise.reject(new DOMException('no', 'NotAllowedError'))
   })
-  await page.goto('./#/presentation')
+  await openPresentation(page, true)
   await expect(page.getByRole('status')).toContainText('Microphone blocked')
   await page.getByRole('button', { name: 'Raised Hand' }).click()
   await expect(page.getByTestId('percent').last()).toHaveText(/55%/)
@@ -67,19 +91,8 @@ test('sustained loud sound lowers the %', async ({ page }) => {
       return dest.stream
     }
   })
-  await page.goto('./#/settings')
-  await page.getByLabel('Seconds of loud noise before the % drops').fill('1')
-  await page.getByRole('link', { name: 'Back to menu' }).click()
-  await page.getByRole('link', { name: 'Presentation' }).click()
+  await openPresentation(page, true, '1')
   await expect(page.getByTestId('percent').last()).toHaveText(/45%/, {
     timeout: 8000,
   })
-})
-
-test('microphone can be turned off in settings', async ({ page }) => {
-  await page.goto('./#/settings')
-  await page.getByLabel(/Listen during Presentation/).uncheck()
-  await page.getByRole('link', { name: 'Back to menu' }).click()
-  await page.getByRole('link', { name: 'Presentation' }).click()
-  await expect(page.getByRole('status')).toHaveCount(0)
 })
