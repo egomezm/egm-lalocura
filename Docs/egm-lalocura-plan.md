@@ -62,7 +62,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 - Spinning wheel by default; sections show Preferred Name
 - Already-selected students stay visible but grayed out and are never landed on
-- La Locura sections distributed evenly per current percentage (calculated from remaining students)
+- La Locura sections: a fixed number (0–5, default 2, set in Settings) spread evenly around the wheel
 - 5-second celebration, then auto-reset; single Spin button
 
 **Visual feedback language**
@@ -93,4 +93,4 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.6.0). Branches: `main`, `feature/<name>`.
+Major.Minor.Patch, shown in the footer (current 0.6.1). Branches: `main`, `feature/<name>`.

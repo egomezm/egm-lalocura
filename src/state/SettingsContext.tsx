@@ -12,6 +12,7 @@ export interface Settings {
   startPercent: number
   positiveStep: number
   negativeStep: number
+  duckSlots: number
   labels: {
     raisedHand: string
     quietFocus: string
@@ -31,6 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   startPercent: 50,
   positiveStep: 5,
   negativeStep: 5,
+  duckSlots: 2,
   labels: {
     raisedHand: 'Raised Hand',
     quietFocus: 'Quiet Focus',

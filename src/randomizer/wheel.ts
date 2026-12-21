@@ -2,24 +2,14 @@ export type Slot =
   | { kind: 'student'; id: string; name: string; picked: boolean }
   | { kind: 'duck' }
 
-export const MAX_DUCKS = 40
-
-// Duck sections are sized so that landing on one has about `percent` chance,
-// based on students still waiting. Capped so the wheel stays readable.
-export function duckCount(remaining: number, percent: number): number {
-  if (remaining <= 0 || percent <= 0) return 0
-  const p = Math.min(percent, 90) / 100
-  const d = Math.round((remaining * p) / (1 - p))
-  return Math.max(1, Math.min(d, 4 * remaining, MAX_DUCKS))
-}
+export const MAX_DUCKS = 5
 
 export function buildSlots(
   students: { id: string; preferredName: string }[],
   picked: ReadonlySet<string>,
-  percent: number,
+  duckSlots: number,
 ): Slot[] {
-  const remaining = students.filter((s) => !picked.has(s.id)).length
-  const ducks = duckCount(remaining, percent)
+  const ducks = Math.max(0, Math.min(MAX_DUCKS, Math.round(duckSlots)))
   const total = students.length + ducks
   const duckAt = new Set<number>()
   for (let k = 0; k < ducks; k++)

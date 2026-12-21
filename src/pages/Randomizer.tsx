@@ -8,7 +8,6 @@ import {
   rotationFor,
   type Slot,
 } from '../randomizer/wheel'
-import { useLaLocura } from '../state/LaLocuraContext'
 import { useSettings } from '../state/SettingsContext'
 import { useStudents } from '../state/StudentsContext'
 import { load, save } from '../state/storage'
@@ -21,8 +20,7 @@ type Phase = 'idle' | 'spinning' | 'reveal'
 
 export function Randomizer() {
   const { students } = useStudents()
-  const { percent } = useLaLocura()
-  const { persist } = useSettings()
+  const { persist, settings } = useSettings()
   const [pickedIds, setPickedIds] = useState<string[]>(() => load('picked', []))
   const [rotation, setRotation] = useState(0)
   const [phase, setPhase] = useState<Phase>('idle')
@@ -34,8 +32,8 @@ export function Randomizer() {
 
   const picked = useMemo(() => new Set(pickedIds), [pickedIds])
   const slots = useMemo(
-    () => buildSlots(students, picked, percent),
-    [students, picked, percent],
+    () => buildSlots(students, picked, settings.duckSlots),
+    [students, picked, settings.duckSlots],
   )
   const remaining = students.filter((s) => !picked.has(s.id)).length
 
@@ -81,8 +79,8 @@ export function Randomizer() {
         durationMs={SPIN_MS}
       />
       <p className="text-sm text-gray-600">
-        {remaining} of {students.length} students left · La Locura chance{' '}
-        {percent}%
+        {remaining} of {students.length} students left · {settings.duckSlots} La
+        Locura {settings.duckSlots === 1 ? 'spot' : 'spots'}
       </p>
 
       {finished ? (

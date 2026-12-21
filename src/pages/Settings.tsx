@@ -152,6 +152,24 @@ export function SettingsPage() {
       </section>
 
       <section className="flex flex-col gap-2">
+        <h3 className="text-xl font-bold">Randomizer</h3>
+        <label className="flex items-center justify-between gap-4">
+          <span>La Locura spots on the wheel</span>
+          <select
+            value={settings.duckSlots}
+            onChange={(e) => update({ duckSlots: Number(e.target.value) })}
+            className="w-24 rounded border p-1"
+          >
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </section>
+
+      <section className="flex flex-col gap-2">
         <h3 className="text-xl font-bold">Storage</h3>
         <label className="flex items-center gap-2">
           <input

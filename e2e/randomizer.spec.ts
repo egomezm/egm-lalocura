@@ -1,10 +1,5 @@
 import { test, expect } from '@playwright/test'
-import {
-  buildSlots,
-  duckCount,
-  pickIndex,
-  rotationFor,
-} from '../src/randomizer/wheel'
+import { buildSlots, pickIndex, rotationFor } from '../src/randomizer/wheel'
 
 const roster = ['Ana', 'Leo', 'Mia', 'Sam'].map((preferredName, i) => ({
   id: String(i + 1),
@@ -12,18 +7,18 @@ const roster = ['Ana', 'Leo', 'Mia', 'Sam'].map((preferredName, i) => ({
 }))
 
 test.describe('wheel logic', () => {
-  test('duck sections match the % based on remaining students', () => {
-    expect(duckCount(10, 50)).toBe(10)
-    expect(duckCount(10, 0)).toBe(0)
-    expect(duckCount(0, 50)).toBe(0)
-    expect(duckCount(4, 20)).toBe(1)
-    expect(duckCount(30, 90)).toBeLessThanOrEqual(40)
+  test('duck sections follow the setting, clamped to 0-5', () => {
+    const count = (n: number) =>
+      buildSlots(roster, new Set(), n).filter((s) => s.kind === 'duck').length
+    expect([0, 1, 2, 3, 4, 5].map(count)).toEqual([0, 1, 2, 3, 4, 5])
+    expect(count(9)).toBe(5)
+    expect(count(-1)).toBe(0)
   })
 
   test('ducks are spread evenly and never land on picked students', () => {
-    const slots = buildSlots(roster, new Set(['1']), 50)
-    expect(slots.filter((s) => s.kind === 'duck')).toHaveLength(3)
-    expect(slots).toHaveLength(7)
+    const slots = buildSlots(roster, new Set(['1']), 2)
+    expect(slots.filter((s) => s.kind === 'duck')).toHaveLength(2)
+    expect(slots).toHaveLength(6)
     expect(slots[0].kind).toBe('student')
     expect(slots[1].kind).toBe('duck')
     for (let r = 0; r < 1; r += 0.01) {
@@ -33,7 +28,7 @@ test.describe('wheel logic', () => {
   })
 
   test('nothing to pick when everyone has been picked and no ducks', () => {
-    const slots = buildSlots(roster, new Set(['1', '2', '3', '4']), 50)
+    const slots = buildSlots(roster, new Set(['1', '2', '3', '4']), 0)
     expect(pickIndex(slots, 0.5)).toBe(-1)
   })
 
@@ -79,13 +74,13 @@ test('asks for students when the roster is empty', async ({ page }) => {
   await expect(page.getByText('Add your students first.')).toBeVisible()
 })
 
-test('wheel shows students and duck sections for the current %', async ({
+test('wheel shows students and the configured number of duck sections', async ({
   page,
 }) => {
   await seed(page)
   await page.goto('./#/randomizer')
   await expect(page.getByTestId('slot-student')).toHaveCount(4)
-  await expect(page.getByTestId('slot-duck')).toHaveCount(4)
+  await expect(page.getByTestId('slot-duck')).toHaveCount(2)
 })
 
 test('spin reveals a student for 5 seconds, then resets and grays them out', async ({
@@ -124,4 +119,13 @@ test('when everyone has had a turn, offers to start over', async ({ page }) => {
   await expect(page.getByText('Everyone has had a turn!')).toBeVisible()
   await page.getByRole('button', { name: 'Start over' }).click()
   await expect(page.getByRole('button', { name: 'Spin' })).toBeVisible()
+})
+
+test('duck spots can be changed in Settings', async ({ page }) => {
+  await seed(page)
+  await page.goto('./#/settings')
+  await page.getByLabel('La Locura spots on the wheel').selectOption('5')
+  await page.getByRole('link', { name: 'Back to menu' }).click()
+  await page.getByRole('link', { name: 'Randomizer' }).click()
+  await expect(page.getByTestId('slot-duck')).toHaveCount(5)
 })
