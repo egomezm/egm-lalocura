@@ -1,29 +1,96 @@
-# La Locura – Plan
+# La Locura – Master Plan
 
-La Locura is a web-based classroom feedback and engagement tool for first-grade classrooms. It gives real-time, visual, playful feedback that encourages quiet, attentive, well-behaved behavior and gently discourages interruptions and off-task actions.
+## 1. Executive Summary
 
-## Stack
+La Locura is a web-based classroom feedback and engagement tool for first-grade elementary classrooms. It gives real-time, visual, playful feedback that encourages quiet, attentive, well-behaved behavior while gently discouraging interruptions and off-task actions.
 
-- Vite + React + TypeScript, Tailwind CSS, React Router (hash routing)
-- State: React state/context only; data via plain `fetch` (`src/api/client.ts`)
-- Static bundle hosted on GitHub Pages at https://lalocura.egmzone.com (base `/`)
+The app combines live microphone listening with simple teacher buttons to raise or lower a visible "La Locura chance %". This percentage drives the visual health of a cartoon classroom and the likelihood of a special celebratory character (a rubber dog wearing a motorcycle helmet and sunglasses). A spinning-wheel randomizer, student roster upload, configurable settings and a clean navigation hub complete the experience.
+
+It is intentionally lightweight: student data stays in the browser (session by default, optional short-term cookie storage), with no accounts and no backend database.
+
+## 2. Scope
+
+**In scope (must-have)**
+
+- Landing / intro page explaining the purpose
+- Navigation hub with large icons for all main sections
+- Presentation Mode (Teaching Mode): configurable timer + progress bar, live microphone listening (moderately sensitive by default, adjustable), four corner buttons (2 positive, 2 negative) + Stop button bottom center, real-time visual feedback on classroom background and La Locura %
+- Randomizer page using a spinning wheel
+- Student Upload page (Excel) with smart column detection
+- Settings page (stored in browser session / optional cookies)
+- La Locura probability system that reacts to behavior
+- Session-only student data (optional cookie persistence up to 3 months)
+
+**Out of scope (v1)**
+
+- User accounts / multi-teacher login
+- Server-side database or permanent student records
+- Native mobile apps (web-first, responsive)
+- Complex analytics dashboards
+- Multiple simultaneous classrooms
+- Advanced gamification (points, leaderboards, badges beyond La Locura)
+
+**Assumptions**
+
+- Used mainly on a classroom computer, laptop or smartboard
+- Teacher is present and presses the four behavior buttons
+- Browser supports microphone access and modern web APIs
+
+## 3. Deliverables & Acceptance Criteria
+
+| Deliverable        | Acceptance criteria                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| Landing page       | Clear, friendly explanation of purpose; one-click entry to Navigation                         |
+| Navigation hub     | Large icons for all sections + visible La Locura %                                            |
+| Presentation Mode  | Timer, progress bar, mic listening, 4 corner buttons, Stop button, live visual + % updates    |
+| Randomizer (wheel) | Spinning wheel with Preferred Names, even La Locura distribution, 5-second reveal, auto-reset |
+| Student upload     | Excel import, auto-detect columns, Preferred Name default, checkbox controls for extra fields |
+| Settings           | Timer length, mic sensitivity, button labels, La Locura %, storage preference, etc.           |
+| Visual system      | Cartoon classroom that gains/loses color and overlay items based on behavior                  |
+| Data handling      | Zero permanent storage of student data unless teacher enables cookie option                   |
+
+## 4. Core Features
+
+**Presentation Mode**
+
+- Progress bar at top; microphone runs until the teacher presses Stop
+- Positive buttons (top corners): Raised Hand, Quiet Focus → thumbs-up slide-in, increase %, improve visuals
+- Negative buttons (bottom corners): Interrupting, Off Task → La Locura character appears, decrease %, dim visuals
+- Stop (bottom center) → returns to Navigation hub
+
+**Randomizer**
+
+- Spinning wheel by default; sections show Preferred Name
+- Already-selected students stay visible but grayed out and are never landed on
+- La Locura sections distributed evenly per current percentage (calculated from remaining students)
+- 5-second celebration, then auto-reset; single Spin button
+
+**Visual feedback language**
+
+- Default: dark/black cartoon classroom
+- Good behavior → progressive color + positive overlays (stars, growing plant, framed awards)
+- Poor behavior → color fades, overlays disappear (optional future negative effects)
+
+## 5. Technical Approach
+
+- Vite + React + TypeScript, Tailwind CSS, React Router (hash routing); React state/context only
+- Static bundle on GitHub Pages at https://lalocura.egmzone.com (base `/`); no backend for v1
+- PWA: installable and offline after first load
+- Storage: sessionStorage by default; optional localStorage/cookies (teacher-controlled, max 3 months)
+- Microphone: Web Audio API with configurable sensitivity thresholds
+- Excel parsing: SheetJS (or similar lightweight library)
+- Animations: CSS plus a lightweight library (Motion One or GSAP)
 - Quality: ESLint, Prettier, Playwright e2e
-- CI/CD: GitHub Actions builds and deploys to Pages
+- CI/CD: GitHub Actions build + deploy to Pages
 
-## Backend
+## 6. Design Principles
 
-- Base URL from `VITE_API_BASE_URL`; no auth; CORS must be enabled by the backend.
-- Database tables (when created) use the `lalocura_` prefix, e.g. `lalocura_student`.
+- Extremely low cognitive load for first-graders
+- Teacher controls reachable in one glance/touch
+- Strong, immediate visual cause-and-effect
+- Playful but not chaotic
+- Fully configurable labels and sensitivity so teachers can adapt it to their class culture
 
-## Features
+## 7. Versioning & Conventions
 
-- Classroom board: student cards with behavior feedback buttons (Quiet, Attentive, Interrupting, Off-task) and a running score.
-- Persistence hooks in `src/features/classroom/api.ts` (`/students`).
-
-## Versioning
-
-Major.Minor.Patch, shown in the footer. Current: 0.1.0.
-
-## Conventions
-
-Branches: `main`, `feature/<name>`.
+Major.Minor.Patch, shown in the footer (current 0.1.0). Branches: `main`, `feature/<name>`.
