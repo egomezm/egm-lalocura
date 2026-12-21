@@ -4,7 +4,7 @@
 
 La Locura is a web-based classroom feedback and engagement tool for first-grade elementary classrooms. It gives real-time, visual, playful feedback that encourages quiet, attentive, well-behaved behavior while gently discouraging interruptions and off-task actions.
 
-The app combines live microphone listening with simple teacher buttons to raise or lower a visible "La Locura chance %". This percentage drives the visual health of a cartoon classroom and the likelihood of a special celebratory character (a rubber dog wearing a motorcycle helmet and sunglasses). A spinning-wheel randomizer, student roster upload, configurable settings and a clean navigation hub complete the experience.
+The app combines live microphone listening with simple teacher buttons to raise or lower a visible "La Locura chance %". This percentage drives the visual health of a cartoon classroom and the likelihood of a special celebratory character (a rubber duck wearing a motorcycle helmet and sunglasses). A spinning-wheel randomizer, student roster upload, configurable settings and a clean navigation hub complete the experience.
 
 It is intentionally lightweight: student data stays in the browser (session by default, optional short-term cookie storage), with no accounts and no backend database.
 
@@ -67,7 +67,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 **Visual feedback language**
 
-- Default: dark/black cartoon classroom
+- Default: dark/black cartoon classroom (art in `public/img/classroom.jpg`, supplied by the owner; character in `public/img/duck.jpg`)
 - Good behavior → progressive color + positive overlays (stars, growing plant, framed awards)
 - Poor behavior → color fades, overlays disappear (optional future negative effects)
 

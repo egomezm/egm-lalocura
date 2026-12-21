@@ -3,7 +3,11 @@ import { Link } from 'react-router-dom'
 export function Landing() {
   return (
     <div className="flex flex-col items-center gap-6 py-10 text-center">
-      <div className="text-7xl">🐶🏍️</div>
+      <img
+        src={`${import.meta.env.BASE_URL}img/duck.jpg`}
+        alt="La Locura rubber duck wearing a motorcycle helmet and sunglasses"
+        className="h-56 w-56 mix-blend-multiply"
+      />
       <h2 className="text-4xl font-extrabold">Welcome to La Locura</h2>
       <p className="max-w-xl text-xl">
         A playful classroom helper that gives live, visual feedback so students
