@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { primeAudio } from '../randomizer/tick'
 import { Wheel } from '../components/Wheel'
 import {
   buildSlots,
@@ -61,6 +62,7 @@ export function Randomizer() {
     setRotation(rotationFor(idx, slots.length, rotation, Math.random() - 0.5))
     setResult(chosen)
     setPhase('spinning')
+    primeAudio()
     timers.current = [
       setTimeout(() => setPhase('reveal'), SPIN_MS),
       setTimeout(() => finish(chosen), SPIN_MS + REVEAL_MS),
