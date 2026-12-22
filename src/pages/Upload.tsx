@@ -10,6 +10,8 @@ export function UploadPage() {
   const [extraCols, setExtraCols] = useState<number[]>([])
   const [error, setError] = useState('')
 
+  const extraKeys = [...new Set(students.flatMap((s) => Object.keys(s.extra)))]
+
   const headers = (rows?.[0] ?? []).map((h, i) =>
     h == null || String(h).trim() === '' ? `Column ${i + 1}` : String(h).trim(),
   )
@@ -132,13 +134,34 @@ export function UploadPage() {
           <p>No students yet.</p>
         ) : (
           <>
-            <ul data-testid="roster" className="flex flex-wrap gap-2">
-              {students.map((s) => (
-                <li key={s.id} className="chip px-3 py-1">
-                  {s.preferredName}
-                </li>
-              ))}
-            </ul>
+            <div className="overflow-x-auto rounded-xl border border-white/20">
+              <table data-testid="roster" className="w-full text-left">
+                <thead className="bg-white/10">
+                  <tr>
+                    <th className="px-3 py-2">ID</th>
+                    <th className="px-3 py-2">Preferred Name</th>
+                    {extraKeys.map((k) => (
+                      <th key={k} className="px-3 py-2">
+                        {k}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {students.map((s) => (
+                    <tr key={s.id} className="border-t border-white/10">
+                      <td className="px-3 py-1">{s.id}</td>
+                      <td className="px-3 py-1">{s.preferredName}</td>
+                      {extraKeys.map((k) => (
+                        <td key={k} className="px-3 py-1">
+                          {s.extra[k] ?? ''}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <button onClick={clear} className="self-start btn-soft px-4 py-1">
               Clear roster
             </button>

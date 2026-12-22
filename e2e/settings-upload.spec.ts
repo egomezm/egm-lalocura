@@ -22,6 +22,10 @@ test('upload detects Preferred Name and saves roster', async ({ page }) => {
   await expect(page.getByText('2 students: Ale, Beto')).toBeVisible()
   await page.getByRole('button', { name: 'Save roster' }).click()
   await expect(page.getByTestId('roster')).toContainText('Beto')
+  await expect(
+    page.getByTestId('roster').locator('th', { hasText: 'Preferred Name' }),
+  ).toBeVisible()
+  await expect(page.getByTestId('roster').locator('tbody tr')).toHaveCount(2)
   await page.getByRole('button', { name: 'Clear roster' }).click()
   await expect(page.getByText('No students yet.')).toBeVisible()
 })
