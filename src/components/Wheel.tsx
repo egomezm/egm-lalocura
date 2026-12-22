@@ -51,7 +51,7 @@ export function Wheel(props: {
           const [x1, y1] = point(a1, R)
           const mid = a0 + seg / 2
           const isDuck = s.kind === 'duck'
-          const picked = !isDuck && s.picked
+          const picked = s.picked
           const fill = isDuck
             ? '#5b21b6'
             : picked

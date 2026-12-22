@@ -62,7 +62,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 - Spinning wheel by default; sections show Preferred Name
 - Already-selected students stay visible but grayed out and are never landed on
-- La Locura sections: a fixed number (0–5, default 1, set in Settings) spread evenly around the wheel
+- La Locura appearances: 0–5 (default 0, set in Settings). Students and appearances are placed randomly around the wheel (reshuffled on Start over). Each spin picks uniformly among the not-yet-selected students and not-yet-used La Locura appearances; a used one is grayed out and can't come up again (set 2+ to see it more than once)
 - 5-second celebration, then auto-reset; single Spin button
 - A "Try again" button on the reveal skips the wait and returns to the wheel
 
@@ -95,4 +95,4 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.8.0). Commits go straight to `main` (no branches or PRs).
+Major.Minor.Patch, shown in the footer (current 0.9.0). Commits go straight to `main` (no branches or PRs).

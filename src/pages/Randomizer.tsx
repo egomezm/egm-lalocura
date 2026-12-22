@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { Wheel } from '../components/Wheel'
 import {
   buildSlots,
-  isEligible,
+  makeOrder,
+  orderMatches,
   pickIndex,
   rotationFor,
   type Slot,
@@ -31,11 +32,27 @@ export function Randomizer() {
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const picked = useMemo(() => new Set(pickedIds), [pickedIds])
+  const studentIds = useMemo(() => students.map((s) => s.id), [students])
+  const [order, setOrder] = useState<string[]>(() => load('wheel', []))
+
+  // Keep a stable random layout; reshuffle only when the roster or duck count changes.
+  useEffect(() => {
+    if (!orderMatches(order, studentIds, settings.duckSlots)) {
+      setOrder(makeOrder(studentIds, settings.duckSlots))
+    }
+  }, [order, studentIds, settings.duckSlots])
+  useEffect(() => save('wheel', order), [order, persist])
+
   const slots = useMemo(
-    () => buildSlots(students, picked, settings.duckSlots),
-    [students, picked, settings.duckSlots],
+    () => buildSlots(students, picked, order),
+    [students, picked, order],
   )
   const remaining = students.filter((s) => !picked.has(s.id)).length
+
+  function startOver() {
+    setPickedIds([])
+    setOrder(makeOrder(studentIds, settings.duckSlots))
+  }
 
   function spin() {
     const idx = pickIndex(slots, Math.random())
@@ -53,7 +70,7 @@ export function Randomizer() {
   function finish(chosen: Slot | null) {
     timers.current.forEach(clearTimeout)
     timers.current = []
-    if (chosen?.kind === 'student') {
+    if (chosen) {
       const id = chosen.id
       setPickedIds((ids) => (ids.includes(id) ? ids : [...ids, id]))
     }
@@ -73,7 +90,7 @@ export function Randomizer() {
       </div>
     )
 
-  const finished = !slots.some(isEligible) || remaining === 0
+  const finished = remaining === 0
 
   return (
     <div className="flex flex-col items-center gap-4 card p-6">
@@ -85,15 +102,16 @@ export function Randomizer() {
         durationMs={SPIN_MS}
       />
       <p className="text-sm text-slate-300">
-        {remaining} of {students.length} students left · {settings.duckSlots} La
-        Locura {settings.duckSlots === 1 ? 'spot' : 'spots'}
+        {remaining} of {students.length} students left
+        {slots.some((s) => s.kind === 'duck') &&
+          ` · La Locura ${slots.filter((s) => s.kind === 'duck' && !s.picked).length} of ${settings.duckSlots} left`}
       </p>
 
       {finished ? (
         <div className="flex flex-col items-center gap-2">
           <p className="text-xl font-bold">Everyone has had a turn! 🎉</p>
           <button
-            onClick={() => setPickedIds([])}
+            onClick={startOver}
             className="btn px-8 py-3 text-xl font-bold text-white"
           >
             Start over
@@ -109,10 +127,7 @@ export function Randomizer() {
             Spin
           </button>
           {pickedIds.length > 0 && phase === 'idle' && (
-            <button
-              onClick={() => setPickedIds([])}
-              className="btn-soft px-4 py-2"
-            >
+            <button onClick={startOver} className="btn-soft px-4 py-2">
               Reset picks
             </button>
           )}

@@ -32,7 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   startPercent: 50,
   positiveStep: 5,
   negativeStep: 5,
-  duckSlots: 1,
+  duckSlots: 0,
   labels: {
     raisedHand: 'Raised Hand',
     quietFocus: 'Quiet Focus',
