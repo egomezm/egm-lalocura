@@ -35,7 +35,7 @@ function Spinner(props: {
   ducks: number
   suffix: string
   noun: string
-  panel: (reset: { onReset: () => void; canReset: boolean }) => ReactNode
+  panel: () => ReactNode
 }) {
   const { students, ducks, suffix, noun, panel } = props
   const { persist } = useSettings()
@@ -140,6 +140,11 @@ function Spinner(props: {
           >
             Spin
           </button>
+          {pickedIds.length > 0 && phase === 'idle' && (
+            <button onClick={startOver} className="btn-soft px-4 py-2">
+              Reset picks
+            </button>
+          )}
         </div>
       )}
 
@@ -174,10 +179,7 @@ function Spinner(props: {
           </button>
         </div>
       )}
-      {panel({
-        onReset: startOver,
-        canReset: pickedIds.length > 0 && phase === 'idle',
-      })}
+      {panel()}
     </div>
   )
 }
@@ -226,7 +228,7 @@ export function Randomizer() {
 
   const [open, setOpen] = useState(false)
 
-  const panel = (reset?: { onReset: () => void; canReset: boolean }) => (
+  const panel = () => (
     <section className="w-full max-w-md self-center">
       <button
         onClick={() => setOpen((o) => !o)}
@@ -253,16 +255,6 @@ export function Randomizer() {
               <option value="activities">Activities</option>
             </select>
           </label>
-
-          {reset && (
-            <button
-              onClick={reset.onReset}
-              disabled={!reset.canReset}
-              className="btn-soft self-start px-3 py-1 disabled:opacity-50"
-            >
-              Reset picks
-            </button>
-          )}
 
           {mode === 'activities' && (
             <div data-testid="activity-editor" className="flex flex-col gap-1">

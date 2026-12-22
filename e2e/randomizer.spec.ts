@@ -238,17 +238,20 @@ test('Activities mode lists defaults and lets you add and remove, saved on Save'
   await expect(page.getByTestId('slot-student')).toHaveCount(4)
 })
 
-test('Options is collapsed by default, toggles, and holds Reset picks', async ({
-  page,
-}) => {
+test('Options is collapsed by default and toggles', async ({ page }) => {
   await seed(page, ['1'])
   await page.goto('./#/randomizer')
   const header = page.getByRole('button', { name: 'Options' })
   await expect(header).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByRole('button', { name: 'Reset picks' })).toHaveCount(0)
   await header.click()
-  await page.getByRole('button', { name: 'Reset picks' }).click()
-  await expect(page.locator('[data-picked="true"]')).toHaveCount(0)
+  await expect(page.getByTestId('options-panel')).toBeVisible()
   await header.click()
   await expect(page.getByTestId('options-panel')).toHaveCount(0)
+})
+
+test('Reset picks sits next to Spin', async ({ page }) => {
+  await seed(page, ['1'])
+  await page.goto('./#/randomizer')
+  await page.getByRole('button', { name: 'Reset picks' }).click()
+  await expect(page.locator('[data-picked="true"]')).toHaveCount(0)
 })
