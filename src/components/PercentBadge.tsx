@@ -6,7 +6,7 @@ export function PercentBadge() {
     <div
       data-testid="percent"
       aria-label={`La Locura chance ${percent} percent`}
-      className="rounded-full bg-purple-600 px-4 py-1 text-lg font-extrabold text-white"
+      className="btn px-4 py-1 text-lg font-extrabold text-white"
     >
       <img
         src={`${import.meta.env.BASE_URL}img/duck.jpg`}

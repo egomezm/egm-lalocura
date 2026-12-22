@@ -19,7 +19,7 @@ export default function App() {
           <HashRouter>
             <div className="mx-auto flex min-h-screen max-w-4xl flex-col p-4">
               <header className="mb-4 flex items-center justify-between">
-                <h1 className="text-3xl font-extrabold">
+                <h1 className="neon-title text-3xl">
                   <Link to="/">La Locura</Link>
                 </h1>
                 <PercentBadge />

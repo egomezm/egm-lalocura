@@ -64,7 +64,7 @@ export function Randomizer() {
 
   if (students.length === 0)
     return (
-      <div className="rounded-3xl bg-white p-8 text-center shadow">
+      <div className="card p-8 text-center">
         <h2 className="text-3xl font-bold">Randomizer</h2>
         <p className="mt-2 text-lg">Add your students first.</p>
         <Link to="/upload" className="mt-4 inline-block text-xl underline">
@@ -76,7 +76,7 @@ export function Randomizer() {
   const finished = !slots.some(isEligible) || remaining === 0
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-6 shadow">
+    <div className="flex flex-col items-center gap-4 card p-6">
       <h2 className="text-3xl font-bold">Randomizer</h2>
       <Wheel
         slots={slots}
@@ -84,7 +84,7 @@ export function Randomizer() {
         spinning={phase === 'spinning'}
         durationMs={SPIN_MS}
       />
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-slate-300">
         {remaining} of {students.length} students left · {settings.duckSlots} La
         Locura {settings.duckSlots === 1 ? 'spot' : 'spots'}
       </p>
@@ -94,7 +94,7 @@ export function Randomizer() {
           <p className="text-xl font-bold">Everyone has had a turn! 🎉</p>
           <button
             onClick={() => setPickedIds([])}
-            className="rounded-full bg-purple-600 px-8 py-3 text-xl font-bold text-white"
+            className="btn px-8 py-3 text-xl font-bold text-white"
           >
             Start over
           </button>
@@ -104,14 +104,14 @@ export function Randomizer() {
           <button
             onClick={spin}
             disabled={phase !== 'idle'}
-            className="rounded-full bg-purple-600 px-12 py-4 text-3xl font-extrabold text-white shadow-lg hover:bg-purple-700 disabled:opacity-50"
+            className="btn px-12 py-4 text-3xl font-extrabold"
           >
             Spin
           </button>
           {pickedIds.length > 0 && phase === 'idle' && (
             <button
               onClick={() => setPickedIds([])}
-              className="rounded-full bg-gray-200 px-4 py-2"
+              className="btn-soft px-4 py-2"
             >
               Reset picks
             </button>
@@ -148,7 +148,7 @@ export function Randomizer() {
           )}
           <button
             onClick={() => finish(result)}
-            className="mt-4 rounded-full bg-white px-10 py-3 text-2xl font-bold text-purple-700"
+            className="mt-4 btn-yellow px-10 py-3 text-2xl font-bold"
           >
             Try again
           </button>

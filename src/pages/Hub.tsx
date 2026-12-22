@@ -14,10 +14,12 @@ export function Hub() {
         <Link
           key={s.to}
           to={s.to}
-          className="flex flex-col items-center gap-2 rounded-3xl bg-white p-8 shadow hover:bg-yellow-100"
+          className="flex flex-col items-center gap-2 card p-8 transition hover:scale-105 hover:border-pink-400"
         >
           <span className="text-7xl">{s.icon}</span>
-          <span className="text-2xl font-bold">{s.label}</span>
+          <span className="text-2xl font-extrabold text-cyan-200">
+            {s.label}
+          </span>
         </Link>
       ))}
     </div>

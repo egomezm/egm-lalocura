@@ -16,10 +16,7 @@ export function MicMeter(props: {
   if (props.status === 'off') return null
   if (props.status !== 'listening')
     return (
-      <div
-        role="status"
-        className="rounded-full bg-white/90 px-4 py-1 text-sm font-semibold"
-      >
+      <div role="status" className="pill px-4 py-1 text-sm font-semibold">
         {messages[props.status]}
       </div>
     )
@@ -27,10 +24,10 @@ export function MicMeter(props: {
     <div
       role="status"
       aria-label="Microphone listening"
-      className="flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold"
+      className="flex items-center gap-2 pill px-3 py-1 text-sm font-semibold"
     >
       🎤
-      <div className="relative h-3 w-32 overflow-hidden rounded bg-gray-300">
+      <div className="relative h-3 w-32 overflow-hidden rounded bg-slate-700">
         <div
           data-testid="mic-level"
           className="h-full bg-green-500 transition-[width] duration-100"

@@ -40,7 +40,7 @@ export function UploadPage() {
   const preview = rows ? buildStudents(rows, nameCol, extraCols) : []
 
   return (
-    <div className="flex flex-col gap-6 rounded-3xl bg-white p-6 shadow">
+    <div className="flex flex-col gap-6 card p-6">
       <h2 className="text-3xl font-bold">Students</h2>
 
       <section className="flex flex-col gap-2">
@@ -59,7 +59,7 @@ export function UploadPage() {
           Download an example spreadsheet
         </a>
         {error && (
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-pink-400">
             {error}
           </p>
         )}
@@ -117,7 +117,7 @@ export function UploadPage() {
               setStudents(preview)
               setRows(null)
             }}
-            className="self-start rounded-full bg-purple-600 px-6 py-2 font-bold text-white"
+            className="self-start btn px-6 py-2 font-bold text-white"
           >
             Save roster
           </button>
@@ -134,15 +134,12 @@ export function UploadPage() {
           <>
             <ul data-testid="roster" className="flex flex-wrap gap-2">
               {students.map((s) => (
-                <li key={s.id} className="rounded-full bg-yellow-100 px-3 py-1">
+                <li key={s.id} className="chip px-3 py-1">
                   {s.preferredName}
                 </li>
               ))}
             </ul>
-            <button
-              onClick={clear}
-              className="self-start rounded-full bg-gray-200 px-4 py-1"
-            >
+            <button onClick={clear} className="self-start btn-soft px-4 py-1">
               Clear roster
             </button>
           </>

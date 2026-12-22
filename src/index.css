@@ -3,7 +3,101 @@
 @tailwind utilities;
 
 body {
-  @apply bg-yellow-50 text-gray-900;
+  @apply text-white;
+  font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  background-color: #0b0830;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgb(236 72 153 / 0.28), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgb(34 211 238 / 0.25), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgb(124 58 237 / 0.4), transparent 50%),
+    radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    auto,
+    18px 18px;
+  background-attachment: fixed;
+}
+
+h2 {
+  @apply text-3xl font-extrabold text-cyan-300;
+  text-shadow: 0 0 12px rgb(34 211 238 / 0.7);
+}
+
+h3 {
+  @apply text-xl font-extrabold text-pink-300;
+  text-shadow: 0 0 10px rgb(244 114 182 / 0.6);
+}
+
+a.underline {
+  @apply text-cyan-300;
+}
+
+input[type='number'],
+input[type='text'],
+input[type='file'],
+select {
+  @apply rounded-lg border-2 border-cyan-400/60 bg-indigo-950 p-1 text-white;
+}
+
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: #ec4899;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border-2 border-cyan-400/70 bg-indigo-950/80 p-6;
+    box-shadow:
+      0 0 14px rgb(34 211 238 / 0.45),
+      inset 0 0 18px rgb(124 58 237 / 0.25);
+  }
+
+  .card-flat {
+    @apply border-2 border-fuchsia-400/60 bg-indigo-950/90;
+  }
+
+  .btn,
+  .btn-soft,
+  .btn-yellow {
+    @apply rounded-full font-extrabold transition hover:scale-105 disabled:opacity-50 disabled:hover:scale-100;
+  }
+
+  .btn {
+    @apply border-2 border-white/80 bg-gradient-to-r from-pink-500 to-violet-600 text-white;
+    box-shadow: 0 0 14px rgb(236 72 153 / 0.7);
+  }
+
+  .btn-soft {
+    @apply border-2 border-cyan-400/70 bg-indigo-950 px-4 py-1 text-cyan-200;
+    box-shadow: 0 0 8px rgb(34 211 238 / 0.4);
+  }
+
+  .btn-yellow {
+    @apply border-2 border-white/80 bg-yellow-300 text-indigo-950;
+    box-shadow: 0 0 16px rgb(250 204 21 / 0.7);
+  }
+
+  .pill {
+    @apply rounded-full border-2 border-cyan-400/70 bg-indigo-950/90 text-cyan-100;
+  }
+
+  .chip {
+    @apply rounded-full border border-yellow-300/70 bg-indigo-950 text-yellow-200;
+  }
+
+  .duck-frame {
+    @apply border-4 border-pink-400 bg-white;
+    box-shadow: 0 0 22px rgb(236 72 153 / 0.8);
+  }
+
+  .neon-title {
+    @apply font-extrabold text-white;
+    text-shadow:
+      0 0 6px #22d3ee,
+      0 0 18px #22d3ee,
+      3px 3px 0 #ec4899;
+  }
 }
 
 @keyframes slide-in {

@@ -91,7 +91,8 @@ It is intentionally lightweight: student data stays in the browser (session by d
 - Strong, immediate visual cause-and-effect
 - Playful but not chaotic
 - Fully configurable labels and sensitivity so teachers can adapt it to their class culture
+- Visual theme: "glow rave" — dark navy/purple background, neon cyan, pink and yellow outlines and glows, chunky rounded buttons and playful cartoon colors (inspired by PBS Kids Skillsville and kids glow-party artwork). Theme classes live in `src/index.css`.
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.7.0). Commits go straight to `main` (no branches or PRs).
+Major.Minor.Patch, shown in the footer (current 0.8.0). Commits go straight to `main` (no branches or PRs).

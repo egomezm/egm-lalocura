@@ -52,9 +52,13 @@ export function Presentation() {
   })
 
   const btn =
-    'absolute rounded-3xl px-6 py-5 text-2xl font-extrabold shadow-lg active:scale-95 '
-  const good = btn + 'bg-green-400 text-green-950 hover:bg-green-300 '
-  const bad = btn + 'bg-red-400 text-red-950 hover:bg-red-300 '
+    'absolute rounded-3xl px-6 py-5 text-2xl font-extrabold active:scale-95 '
+  const good =
+    btn +
+    'border-2 border-white/80 bg-green-400 text-green-950 shadow-[0_0_16px_#4ade80] hover:bg-green-300 '
+  const bad =
+    btn +
+    'border-2 border-white/80 bg-red-400 text-red-950 shadow-[0_0_16px_#f87171] hover:bg-red-300 '
 
   return (
     <div className="fixed inset-0 z-50">
@@ -69,7 +73,7 @@ export function Presentation() {
         className="absolute left-0 right-0 top-0 h-4 bg-black/40"
       >
         <div
-          className="h-full bg-purple-500 transition-[width] duration-1000 ease-linear"
+          className="h-full bg-gradient-to-r from-cyan-400 to-pink-500 transition-[width] duration-1000 ease-linear"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -85,7 +89,7 @@ export function Presentation() {
         />
       </div>
       {done && (
-        <div className="absolute left-1/2 top-28 -translate-x-1/2 rounded-full bg-white/90 px-6 py-2 text-xl font-bold">
+        <div className="absolute left-1/2 top-28 -translate-x-1/2 pill px-6 py-2 text-xl font-bold">
           Time&apos;s up!
         </div>
       )}
@@ -105,7 +109,7 @@ export function Presentation() {
 
       <button
         onClick={() => navigate('/hub')}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-white px-10 py-4 text-2xl font-extrabold shadow-lg hover:bg-gray-100"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 btn-yellow px-10 py-4 text-2xl font-extrabold"
       >
         Stop
       </button>

@@ -2,12 +2,12 @@ import type { Slot } from '../randomizer/wheel'
 
 const R = 96
 const PALETTE = [
-  '#fca5a5',
-  '#fdba74',
-  '#fde047',
-  '#86efac',
-  '#7dd3fc',
-  '#c4b5fd',
+  '#f472b6',
+  '#fb923c',
+  '#facc15',
+  '#4ade80',
+  '#22d3ee',
+  '#a78bfa',
 ]
 
 const point = (deg: number, r: number) => {
@@ -53,9 +53,9 @@ export function Wheel(props: {
           const isDuck = s.kind === 'duck'
           const picked = !isDuck && s.picked
           const fill = isDuck
-            ? '#4c1d95'
+            ? '#5b21b6'
             : picked
-              ? '#e5e7eb'
+              ? '#1e1b4b'
               : PALETTE[i % PALETTE.length]
           const label = isDuck
             ? '🦆'
@@ -69,13 +69,13 @@ export function Wheel(props: {
               data-picked={picked ? 'true' : 'false'}
             >
               {n === 1 ? (
-                <circle r={R} fill={fill} stroke="#fff" strokeWidth={0.5} />
+                <circle r={R} fill={fill} stroke="#0b0830" strokeWidth={0.8} />
               ) : (
                 <path
                   d={`M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z`}
                   fill={fill}
-                  stroke="#fff"
-                  strokeWidth={0.5}
+                  stroke="#0b0830"
+                  strokeWidth={0.8}
                 />
               )}
               <text
@@ -83,14 +83,14 @@ export function Wheel(props: {
                 dominantBaseline="middle"
                 fontSize={isDuck ? fontSize * 1.3 : fontSize}
                 fontWeight={700}
-                fill={picked ? '#9ca3af' : '#111827'}
+                fill={picked ? '#64748b' : '#0b0830'}
               >
                 {label}
               </text>
             </g>
           )
         })}
-        <circle r={10} fill="#fff" stroke="#6b7280" strokeWidth={1} />
+        <circle r={10} fill="#0b0830" stroke="#22d3ee" strokeWidth={2} />
       </svg>
     </div>
   )

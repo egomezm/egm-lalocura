@@ -63,7 +63,7 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 rounded-3xl bg-white p-6 shadow">
+    <div className="flex flex-col gap-6 card p-6">
       <h2 className="text-3xl font-bold">Settings</h2>
 
       <section className="flex flex-col gap-3">
@@ -168,7 +168,7 @@ export function SettingsPage() {
         />
         <button
           onClick={() => setPercent(draft.startPercent)}
-          className="self-start rounded-full bg-purple-100 px-4 py-1 font-semibold"
+          className="self-start btn-soft px-4 py-1 font-semibold"
         >
           Reset current % to {draft.startPercent}
         </button>
@@ -207,20 +207,20 @@ export function SettingsPage() {
             Remember settings and students on this device (up to 3 months)
           </span>
         </label>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-slate-300">
           Off by default: everything is forgotten when the tab is closed.
         </p>
       </section>
 
-      <div className="sticky bottom-2 flex items-center gap-4 rounded-full bg-purple-50 p-3 shadow">
+      <div className="sticky bottom-2 flex items-center gap-4 card-flat rounded-full p-3">
         <button
           onClick={onSave}
           disabled={!dirty}
-          className="rounded-full bg-purple-600 px-8 py-2 text-xl font-bold text-white disabled:opacity-50"
+          className="btn px-8 py-2 text-xl font-bold text-white disabled:opacity-50"
         >
           Save
         </button>
-        <span role="status" className="text-sm text-gray-700">
+        <span role="status" className="text-sm text-slate-300">
           {dirty
             ? 'You have unsaved changes.'
             : justSaved
@@ -235,7 +235,7 @@ export function SettingsPage() {
         </Link>
         <button
           onClick={() => update(DEFAULT_SETTINGS)}
-          className="rounded-full bg-gray-200 px-4 py-1"
+          className="btn-soft px-4 py-1"
         >
           Restore defaults
         </button>
