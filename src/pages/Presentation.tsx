@@ -7,9 +7,13 @@ import { PercentBadge } from '../components/PercentBadge'
 import { BUTTON_STEP, useLaLocura } from '../state/LaLocuraContext'
 import { useSettings } from '../state/SettingsContext'
 
-type Feedback = { kind: 'good' | 'bad'; id: number } | null
-
-const base = import.meta.env.BASE_URL
+type Side = 'left' | 'right' | 'center'
+type Feedback = {
+  kind: 'good' | 'bad'
+  side: Side
+  label: string
+  id: number
+} | null
 
 export function Presentation() {
   const { settings } = useSettings()
@@ -35,9 +39,9 @@ export function Presentation() {
   const progress = Math.round((elapsed / totalMs) * 100)
   const done = elapsed >= totalMs
 
-  const act = (kind: 'good' | 'bad') => {
+  const act = (kind: 'good' | 'bad', side: Side, label: string) => {
     adjust(kind === 'good' ? BUTTON_STEP : -BUTTON_STEP)
-    setFeedback({ kind, id: Date.now() })
+    setFeedback({ kind, side, label, id: Date.now() })
   }
 
   const mic = useMicrophone({
@@ -47,7 +51,7 @@ export function Presentation() {
       loudMs: settings.micLoudSeconds * 1000,
       quietMs: settings.micQuietSeconds * 1000,
     },
-    onLoud: () => act('bad'),
+    onLoud: () => act('bad', 'center', 'Too loud'),
     onQuiet: () => adjust(settings.micQuietStep),
   })
 
@@ -94,16 +98,28 @@ export function Presentation() {
         </div>
       )}
 
-      <button className={good + 'left-6 top-10'} onClick={() => act('good')}>
+      <button
+        className={good + 'left-6 top-10'}
+        onClick={() => act('good', 'left', settings.labels.raisedHand)}
+      >
         {settings.labels.raisedHand}
       </button>
-      <button className={good + 'right-6 top-10'} onClick={() => act('good')}>
+      <button
+        className={good + 'right-6 top-10'}
+        onClick={() => act('good', 'right', settings.labels.quietFocus)}
+      >
         {settings.labels.quietFocus}
       </button>
-      <button className={bad + 'bottom-6 left-6'} onClick={() => act('bad')}>
+      <button
+        className={bad + 'bottom-6 left-6'}
+        onClick={() => act('bad', 'left', settings.labels.interrupting)}
+      >
         {settings.labels.interrupting}
       </button>
-      <button className={bad + 'bottom-6 right-6'} onClick={() => act('bad')}>
+      <button
+        className={bad + 'bottom-6 right-6'}
+        onClick={() => act('bad', 'right', settings.labels.offTask)}
+      >
         {settings.labels.offTask}
       </button>
 
@@ -114,23 +130,26 @@ export function Presentation() {
         Stop
       </button>
 
-      {feedback?.kind === 'good' && (
+      {feedback && (
         <div
           key={feedback.id}
-          data-testid="feedback-good"
-          className="anim-slide-in pointer-events-none absolute left-1/4 top-1/3 text-9xl"
+          data-testid={`feedback-${feedback.kind}`}
+          data-side={feedback.side}
+          className={`anim-pop pointer-events-none absolute flex flex-col items-center gap-2 ${
+            feedback.side === 'left'
+              ? 'left-6'
+              : feedback.side === 'right'
+                ? 'right-6'
+                : 'left-1/2 -ml-24 w-48'
+          } ${feedback.kind === 'good' ? 'top-[22%]' : 'bottom-[22%]'}`}
         >
-          👍
+          <span className="text-9xl drop-shadow-[0_0_12px_#fff]">
+            {feedback.kind === 'good' ? '👍' : '👎'}
+          </span>
+          <span className="pill px-5 py-2 text-3xl font-extrabold">
+            {feedback.label}
+          </span>
         </div>
-      )}
-      {feedback?.kind === 'bad' && (
-        <img
-          key={feedback.id}
-          data-testid="feedback-bad"
-          src={`${base}img/duck.jpg`}
-          alt="La Locura duck"
-          className="anim-pop pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 mix-blend-multiply"
-        />
       )}
     </div>
   )

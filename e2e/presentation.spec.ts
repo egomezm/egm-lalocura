@@ -10,12 +10,18 @@ test('buttons change La Locura %, timer advances, stop returns to hub', async ({
 
   await page.getByRole('button', { name: 'Raised Hand' }).click()
   await expect(percent).toHaveText(/55%/)
-  await expect(page.getByTestId('feedback-good')).toBeVisible()
+  const good = page.getByTestId('feedback-good')
+  await expect(good).toBeVisible()
+  await expect(good).toHaveAttribute('data-side', 'left')
+  await expect(good).toContainText('Raised Hand')
 
   await page.getByRole('button', { name: 'Off Task' }).click()
   await page.getByRole('button', { name: 'Interrupting' }).click()
   await expect(percent).toHaveText(/45%/)
-  await expect(page.getByTestId('feedback-bad')).toBeVisible()
+  const bad = page.getByTestId('feedback-bad')
+  await expect(bad).toBeVisible()
+  await expect(bad).toHaveAttribute('data-side', 'left')
+  await expect(bad).toContainText('Interrupting')
 
   await page.clock.fastForward(5 * 60_000)
   await expect(page.getByRole('progressbar')).toHaveAttribute(

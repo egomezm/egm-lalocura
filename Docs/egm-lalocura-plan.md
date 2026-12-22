@@ -54,8 +54,8 @@ It is intentionally lightweight: student data stays in the browser (remembered o
 **Presentation Mode**
 
 - Progress bar at top; microphone runs until the teacher presses Stop
-- Positive buttons (top corners): Raised Hand, Quiet Focus → thumbs-up slide-in, increase %, improve visuals
-- Negative buttons (bottom corners): Interrupting, Off Task → La Locura character appears, decrease %, dim visuals
+- Positive buttons (top corners): Raised Hand, Quiet Focus → thumbs-up with the button label on the same side, increase %, improve visuals
+- Negative buttons (bottom corners): Interrupting, Off Task → thumbs-down with the button label on the same side, decrease %, dim visuals
 - Stop (bottom center) → returns to Navigation hub
 
 **Randomizer**
@@ -95,4 +95,4 @@ It is intentionally lightweight: student data stays in the browser (remembered o
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.11.2). Commits go straight to `main` (no branches or PRs).
+Major.Minor.Patch, shown in the footer (current 0.12.0). Commits go straight to `main` (no branches or PRs).
