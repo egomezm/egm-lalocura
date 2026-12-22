@@ -11,7 +11,7 @@ import {
   type Slot,
 } from '../randomizer/wheel'
 import { useSettings } from '../state/SettingsContext'
-import { useStudents } from '../state/StudentsContext'
+import { useStudents, type Student } from '../state/StudentsContext'
 import { load, save } from '../state/storage'
 
 const SPIN_MS = 4000
@@ -20,21 +20,41 @@ const base = import.meta.env.BASE_URL
 
 type Phase = 'idle' | 'spinning' | 'reveal'
 
-export function Randomizer() {
-  const { students } = useStudents()
-  const { persist, settings } = useSettings()
-  const [pickedIds, setPickedIds] = useState<string[]>(() => load('picked', []))
+const DEFAULT_ACTIVITIES = [
+  'Story Time',
+  'English',
+  'Math',
+  'Science',
+  'Social',
+  'Special',
+]
+
+function Spinner(props: {
+  students: Student[]
+  ducks: number
+  suffix: string
+  noun: string
+}) {
+  const { students, ducks, suffix, noun } = props
+  const { persist } = useSettings()
+  const settings = { duckSlots: ducks }
+  const [pickedIds, setPickedIds] = useState<string[]>(() =>
+    load('picked' + suffix, []),
+  )
   const [rotation, setRotation] = useState(0)
   const [phase, setPhase] = useState<Phase>('idle')
   const [result, setResult] = useState<Slot | null>(null)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
 
-  useEffect(() => save('picked', pickedIds), [pickedIds, persist])
+  useEffect(
+    () => save('picked' + suffix, pickedIds),
+    [pickedIds, persist, suffix],
+  )
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const picked = useMemo(() => new Set(pickedIds), [pickedIds])
   const studentIds = useMemo(() => students.map((s) => s.id), [students])
-  const [order, setOrder] = useState<string[]>(() => load('wheel', []))
+  const [order, setOrder] = useState<string[]>(() => load('wheel' + suffix, []))
 
   // Keep a stable random layout; reshuffle only when the roster or duck count changes.
   useEffect(() => {
@@ -42,7 +62,7 @@ export function Randomizer() {
       setOrder(makeOrder(studentIds, settings.duckSlots))
     }
   }, [order, studentIds, settings.duckSlots])
-  useEffect(() => save('wheel', order), [order, persist])
+  useEffect(() => save('wheel' + suffix, order), [order, persist, suffix])
 
   const slots = useMemo(
     () => buildSlots(students, picked, order),
@@ -81,22 +101,10 @@ export function Randomizer() {
     setPhase('idle')
   }
 
-  if (students.length === 0)
-    return (
-      <div className="card p-8 text-center">
-        <h2 className="text-3xl font-bold">Randomizer</h2>
-        <p className="mt-2 text-lg">Add your students first.</p>
-        <Link to="/upload" className="mt-4 inline-block text-xl underline">
-          Go to Students
-        </Link>
-      </div>
-    )
-
   const finished = remaining === 0
 
   return (
-    <div className="flex flex-col items-center gap-4 card p-6">
-      <h2 className="text-3xl font-bold">Randomizer</h2>
+    <div className="flex flex-col items-center gap-4">
       <Wheel
         slots={slots}
         rotation={rotation}
@@ -104,14 +112,16 @@ export function Randomizer() {
         durationMs={SPIN_MS}
       />
       <p className="text-sm text-slate-300">
-        {remaining} of {students.length} students left
+        {remaining} of {students.length} {noun} left
         {slots.some((s) => s.kind === 'duck') &&
           ` · La Locura ${slots.filter((s) => s.kind === 'duck' && !s.picked).length} of ${settings.duckSlots} left`}
       </p>
 
       {finished ? (
         <div className="flex flex-col items-center gap-2">
-          <p className="text-xl font-bold">Everyone has had a turn! 🎉</p>
+          <p className="text-xl font-bold">
+            {suffix ? 'All done!' : 'Everyone has had a turn!'} 🎉
+          </p>
           <button
             onClick={startOver}
             className="btn px-8 py-3 text-xl font-bold text-white"
@@ -135,10 +145,6 @@ export function Randomizer() {
           )}
         </div>
       )}
-
-      <Link to="/hub" className="underline">
-        Back to menu
-      </Link>
 
       {phase === 'reveal' && result && (
         <div
@@ -171,6 +177,149 @@ export function Randomizer() {
           </button>
         </div>
       )}
+    </div>
+  )
+}
+
+type Mode = 'students' | 'activities'
+
+export function Randomizer() {
+  const { students } = useStudents()
+  const { persist, settings } = useSettings()
+  const [mode, setMode] = useState<Mode>(() => load('wheelMode', 'students'))
+  const [activities, setActivities] = useState<string[]>(() =>
+    load('activities', DEFAULT_ACTIVITIES),
+  )
+  const [draft, setDraft] = useState(activities)
+  const [justSaved, setJustSaved] = useState(false)
+
+  useEffect(() => save('wheelMode', mode), [mode, persist])
+  useEffect(() => save('activities', activities), [activities, persist])
+
+  const clean = draft.map((a) => a.trim()).filter(Boolean)
+  const unique = [...new Set(clean)]
+  const dirty = JSON.stringify(unique) !== JSON.stringify(activities)
+
+  const activityItems: Student[] = useMemo(
+    () =>
+      activities.map((name) => ({
+        id: `activity:${name}`,
+        preferredName: name,
+        extra: {},
+      })),
+    [activities],
+  )
+
+  function onSave() {
+    setActivities(unique)
+    setDraft(unique)
+    setJustSaved(true)
+  }
+
+  return (
+    <div className="flex flex-col gap-4 card p-6">
+      <h2 className="text-center text-3xl font-bold">Randomizer</h2>
+      <label className="flex items-center justify-center gap-3">
+        <span className="font-semibold">Spin for:</span>
+        <select
+          value={mode}
+          aria-label="Spin for"
+          onChange={(e) => setMode(e.target.value as Mode)}
+          className="rounded border p-2 text-lg"
+        >
+          <option value="students">Students</option>
+          <option value="activities">Activities</option>
+        </select>
+      </label>
+
+      {mode === 'activities' && (
+        <section
+          data-testid="activity-editor"
+          className="mx-auto flex w-full max-w-md flex-col gap-2"
+        >
+          <h3 className="text-xl font-bold">Activities</h3>
+          {draft.map((a, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <input
+                type="text"
+                aria-label={`Activity ${i + 1}`}
+                maxLength={30}
+                value={a}
+                onChange={(e) => {
+                  setDraft((d) =>
+                    d.map((x, j) => (j === i ? e.target.value : x)),
+                  )
+                  setJustSaved(false)
+                }}
+                className="flex-1 rounded border p-1"
+              />
+              <button
+                aria-label={`Remove activity ${i + 1}`}
+                onClick={() => {
+                  setDraft((d) => d.filter((_, j) => j !== i))
+                  setJustSaved(false)
+                }}
+                className="btn-soft h-9 w-9 text-xl font-bold"
+              >
+                −
+              </button>
+            </div>
+          ))}
+          <div className="flex items-center gap-3">
+            <button
+              aria-label="Add activity"
+              onClick={() => {
+                setDraft((d) => [...d, ''])
+                setJustSaved(false)
+              }}
+              className="btn-soft h-9 w-9 text-xl font-bold"
+            >
+              +
+            </button>
+            <button
+              onClick={onSave}
+              disabled={!dirty}
+              className="btn px-6 py-1 font-bold text-white disabled:opacity-50"
+            >
+              Save
+            </button>
+            <span role="status" className="text-sm text-slate-300">
+              {dirty ? 'Unsaved changes' : justSaved ? 'Saved ✓' : ''}
+            </span>
+          </div>
+        </section>
+      )}
+
+      {mode === 'students' && students.length === 0 ? (
+        <div className="text-center">
+          <p className="mt-2 text-lg">Add your students first.</p>
+          <Link to="/upload" className="mt-4 inline-block text-xl underline">
+            Go to Students
+          </Link>
+        </div>
+      ) : mode === 'students' ? (
+        <Spinner
+          key="students"
+          students={students}
+          ducks={settings.duckSlots}
+          suffix=""
+          noun="students"
+        />
+      ) : activities.length === 0 ? (
+        <p className="text-center text-lg">Add at least one activity.</p>
+      ) : (
+        <Spinner
+          key={`activities:${activities.join('|')}`}
+          students={activityItems}
+          ducks={0}
+          suffix="-activities"
+          noun="activities"
+        />
+      )}
+
+      <Link to="/hub" className="text-center underline">
+        Back to menu
+      </Link>
     </div>
   )
 }

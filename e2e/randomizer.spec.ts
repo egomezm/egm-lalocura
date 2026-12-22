@@ -204,3 +204,33 @@ test('each La Locura appearance can only happen once', async ({ page }) => {
     page.locator('[data-testid="slot-duck"][data-picked="true"]'),
   ).toHaveCount(ducks)
 })
+
+test('Activities mode lists defaults and lets you add and remove, saved on Save', async ({
+  page,
+}) => {
+  await seed(page)
+  await page.goto('./#/randomizer')
+  await expect(page.getByLabel('Spin for')).toHaveValue('students')
+  await page.getByLabel('Spin for').selectOption('activities')
+  await expect(page.getByTestId('slot-student')).toHaveCount(6)
+  await expect(page.getByLabel('Activity 1', { exact: true })).toHaveValue(
+    'Story Time',
+  )
+
+  await page.getByLabel('Remove activity 6').click()
+  await page.getByRole('button', { name: 'Add activity' }).click()
+  await page.getByLabel('Activity 6', { exact: true }).fill('Art')
+  await expect(page.getByTestId('slot-student')).toHaveCount(6)
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(
+    page.getByTestId('slot-student').filter({ hasText: 'ART' }),
+  ).toHaveCount(1)
+
+  await page.reload()
+  await expect(page.getByLabel('Spin for')).toHaveValue('activities')
+  await expect(page.getByLabel('Activity 6', { exact: true })).toHaveValue(
+    'Art',
+  )
+  await page.getByLabel('Spin for').selectOption('students')
+  await expect(page.getByTestId('slot-student')).toHaveCount(4)
+})
