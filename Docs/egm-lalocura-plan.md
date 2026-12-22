@@ -6,7 +6,7 @@ La Locura is a web-based classroom feedback and engagement tool for first-grade 
 
 The app combines live microphone listening with simple teacher buttons to raise or lower a visible "La Locura chance %". This percentage drives the visual health of a cartoon classroom and the likelihood of a special celebratory character (a rubber duck wearing a motorcycle helmet and sunglasses). A spinning-wheel randomizer, student roster upload, configurable settings and a clean navigation hub complete the experience.
 
-It is intentionally lightweight: student data stays in the browser (session by default, optional short-term cookie storage), with no accounts and no backend database.
+It is intentionally lightweight: student data stays in the browser (remembered on the device for up to 3 months by default; can be switched to session-only), with no accounts and no backend database.
 
 ## 2. Scope
 
@@ -19,7 +19,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 - Student Upload page (Excel) with smart column detection
 - Settings page (edited as a draft; a Save button writes it to the browser session, or creates one, plus optional device storage)
 - La Locura probability system that reacts to behavior
-- Session-only student data (optional cookie persistence up to 3 months)
+- Student data stays in the browser, remembered up to 3 months by default (teacher can switch to session-only)
 
 **Out of scope (v1)**
 
@@ -47,7 +47,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 | Student upload     | Excel import, auto-detect columns, Preferred Name default, checkbox controls for extra fields |
 | Settings           | Timer length, mic sensitivity, button labels, La Locura %, storage preference, etc.           |
 | Visual system      | Cartoon classroom that gains/loses color and overlay items based on behavior                  |
-| Data handling      | Zero permanent storage of student data unless teacher enables cookie option                   |
+| Data handling      | No server storage; browser-only, kept up to 3 months unless teacher turns remembering off     |
 
 ## 4. Core Features
 
@@ -77,7 +77,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 - Vite + React + TypeScript, Tailwind CSS, React Router (hash routing); React state/context only
 - Static bundle on GitHub Pages at https://lalocura.egmzone.com (base `/`); no backend for v1
 - PWA: installable and offline after first load
-- Storage: sessionStorage by default; optional localStorage/cookies (teacher-controlled, max 3 months)
+- Storage: sessionStorage plus localStorage (remember on by default, teacher-controlled, max 3 months)
 - Microphone: Web Audio API with configurable sensitivity thresholds
 - Excel parsing: read-excel-file (.xlsx, lightweight; chosen over SheetJS for a maintained npm package)
 - Animations: CSS plus a lightweight library (Motion One or GSAP)
@@ -95,4 +95,4 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.9.0). Commits go straight to `main` (no branches or PRs).
+Major.Minor.Patch, shown in the footer (current 0.9.1). Commits go straight to `main` (no branches or PRs).

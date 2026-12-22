@@ -7,13 +7,13 @@ interface Envelope<T> {
 }
 
 export function getPersistPref(): boolean {
-  return localStorage.getItem(PREF_KEY) === '1'
+  return localStorage.getItem(PREF_KEY) !== '0'
 }
 
 export function setPersistPref(on: boolean) {
-  if (on) localStorage.setItem(PREF_KEY, '1')
+  if (on) localStorage.removeItem(PREF_KEY)
   else {
-    localStorage.removeItem(PREF_KEY)
+    localStorage.setItem(PREF_KEY, '0')
     Object.keys(localStorage)
       .filter((k) => k.startsWith('lalocura.data.'))
       .forEach((k) => localStorage.removeItem(k))

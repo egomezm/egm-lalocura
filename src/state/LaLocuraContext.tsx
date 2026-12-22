@@ -3,6 +3,9 @@ import type { ReactNode } from 'react'
 import { load, save } from './storage'
 import { useSettings } from './SettingsContext'
 
+export const START_PERCENT = 50
+export const BUTTON_STEP = 5
+
 interface LaLocuraState {
   percent: number
   adjust: (delta: number) => void
@@ -13,10 +16,8 @@ const Ctx = createContext<LaLocuraState | null>(null)
 const clamp = (n: number) => Math.min(100, Math.max(0, Math.round(n)))
 
 export function LaLocuraProvider({ children }: { children: ReactNode }) {
-  const { settings, persist } = useSettings()
-  const [percent, setRaw] = useState(() =>
-    load('percent', settings.startPercent),
-  )
+  const { persist } = useSettings()
+  const [percent, setRaw] = useState(() => load('percent', START_PERCENT))
 
   useEffect(() => save('percent', percent), [percent, persist])
 

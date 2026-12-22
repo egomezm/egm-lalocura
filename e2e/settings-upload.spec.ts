@@ -26,7 +26,7 @@ test('upload detects Preferred Name and saves roster', async ({ page }) => {
   await expect(page.getByText('No students yet.')).toBeVisible()
 })
 
-test('settings are kept for the session and can persist on device', async ({
+test('settings are kept for the session and are remembered on device by default', async ({
   page,
 }) => {
   await page.goto('./#/settings')
@@ -39,8 +39,7 @@ test('settings are kept for the session and can persist on device', async ({
   await expect(page.getByLabel('Timer length (minutes)')).toHaveValue('7')
   await expect(page.getByLabel('Positive button 1')).toHaveValue('Hand Up')
 
-  await page.getByLabel(/Remember settings/).check()
-  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByLabel(/Remember settings/)).toBeChecked()
   const stored = await page.evaluate(() =>
     localStorage.getItem('lalocura.data.settings'),
   )

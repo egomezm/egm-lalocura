@@ -9,9 +9,6 @@ export interface Settings {
   micLoudSeconds: number
   micQuietSeconds: number
   micQuietStep: number
-  startPercent: number
-  positiveStep: number
-  negativeStep: number
   duckSlots: number
   labels: {
     raisedHand: string
@@ -29,9 +26,6 @@ export const DEFAULT_SETTINGS: Settings = {
   micLoudSeconds: 3,
   micQuietSeconds: 10,
   micQuietStep: 1,
-  startPercent: 50,
-  positiveStep: 5,
-  negativeStep: 5,
   duckSlots: 0,
   labels: {
     raisedHand: 'Raised Hand',

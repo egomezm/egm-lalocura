@@ -4,7 +4,7 @@ import { useMicrophone } from '../audio/useMicrophone'
 import { ClassroomScene } from '../components/ClassroomScene'
 import { MicMeter } from '../components/MicMeter'
 import { PercentBadge } from '../components/PercentBadge'
-import { useLaLocura } from '../state/LaLocuraContext'
+import { BUTTON_STEP, useLaLocura } from '../state/LaLocuraContext'
 import { useSettings } from '../state/SettingsContext'
 
 type Feedback = { kind: 'good' | 'bad'; id: number } | null
@@ -36,7 +36,7 @@ export function Presentation() {
   const done = elapsed >= totalMs
 
   const act = (kind: 'good' | 'bad') => {
-    adjust(kind === 'good' ? settings.positiveStep : -settings.negativeStep)
+    adjust(kind === 'good' ? BUTTON_STEP : -BUTTON_STEP)
     setFeedback({ kind, id: Date.now() })
   }
 

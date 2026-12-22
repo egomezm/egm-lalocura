@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useLaLocura } from '../state/LaLocuraContext'
 import {
   DEFAULT_SETTINGS,
   useSettings,
@@ -42,7 +41,6 @@ const labelFields: { key: keyof Settings['labels']; title: string }[] = [
 
 export function SettingsPage() {
   const { settings, save, persist, setPersist } = useSettings()
-  const { setPercent } = useLaLocura()
   const [draft, setDraft] = useState(settings)
   const [persistDraft, setPersistDraft] = useState(persist)
   const [justSaved, setJustSaved] = useState(false)
@@ -143,37 +141,6 @@ export function SettingsPage() {
         ))}
       </section>
 
-      <section className="flex flex-col gap-3">
-        <h3 className="text-xl font-bold">La Locura chance</h3>
-        <NumberField
-          label="Starting %"
-          value={draft.startPercent}
-          min={0}
-          max={100}
-          onChange={(n) => update({ startPercent: n })}
-        />
-        <NumberField
-          label="Positive button changes by"
-          value={draft.positiveStep}
-          min={1}
-          max={50}
-          onChange={(n) => update({ positiveStep: n })}
-        />
-        <NumberField
-          label="Negative button changes by"
-          value={draft.negativeStep}
-          min={1}
-          max={50}
-          onChange={(n) => update({ negativeStep: n })}
-        />
-        <button
-          onClick={() => setPercent(draft.startPercent)}
-          className="self-start btn-soft px-4 py-1 font-semibold"
-        >
-          Reset current % to {draft.startPercent}
-        </button>
-      </section>
-
       <section className="flex flex-col gap-2">
         <h3 className="text-xl font-bold">Randomizer</h3>
         <label className="flex items-center justify-between gap-4">
@@ -208,7 +175,7 @@ export function SettingsPage() {
           </span>
         </label>
         <p className="text-sm text-slate-300">
-          Off by default: everything is forgotten when the tab is closed.
+          On by default. Turn off to forget everything when the tab is closed.
         </p>
       </section>
 
