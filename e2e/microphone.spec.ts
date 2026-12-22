@@ -44,6 +44,7 @@ async function openPresentation(
     await page
       .getByLabel('Seconds of loud noise before the % drops')
       .fill(loudSeconds)
+  if (micOn) await page.getByRole('button', { name: 'Save' }).click()
   await page.getByRole('link', { name: 'Back to menu' }).click()
   await page.getByRole('link', { name: 'Presentation' }).click()
 }

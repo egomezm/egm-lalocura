@@ -17,7 +17,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 - Presentation Mode (Teaching Mode): configurable timer + progress bar, live microphone listening (moderately sensitive by default, adjustable), four corner buttons (2 positive, 2 negative) + Stop button bottom center, real-time visual feedback on classroom background and La Locura %
 - Randomizer page using a spinning wheel
 - Student Upload page (Excel) with smart column detection
-- Settings page (stored in browser session / optional cookies)
+- Settings page (edited as a draft; a Save button writes it to the browser session, or creates one, plus optional device storage)
 - La Locura probability system that reacts to behavior
 - Session-only student data (optional cookie persistence up to 3 months)
 
@@ -62,7 +62,7 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 - Spinning wheel by default; sections show Preferred Name
 - Already-selected students stay visible but grayed out and are never landed on
-- La Locura sections: a fixed number (0–5, default 2, set in Settings) spread evenly around the wheel
+- La Locura sections: a fixed number (0–5, default 1, set in Settings) spread evenly around the wheel
 - 5-second celebration, then auto-reset; single Spin button
 - A "Try again" button on the reveal skips the wait and returns to the wheel
 
@@ -94,4 +94,4 @@ It is intentionally lightweight: student data stays in the browser (session by d
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.6.3). Commits go straight to `main` (no branches or PRs).
+Major.Minor.Patch, shown in the footer (current 0.7.0). Commits go straight to `main` (no branches or PRs).

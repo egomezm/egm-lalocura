@@ -1,6 +1,11 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLaLocura } from '../state/LaLocuraContext'
-import { useSettings, type Settings } from '../state/SettingsContext'
+import {
+  DEFAULT_SETTINGS,
+  useSettings,
+  type Settings,
+} from '../state/SettingsContext'
 
 function NumberField(props: {
   label: string
@@ -36,8 +41,26 @@ const labelFields: { key: keyof Settings['labels']; title: string }[] = [
 ]
 
 export function SettingsPage() {
-  const { settings, update, reset, persist, setPersist } = useSettings()
+  const { settings, save, persist, setPersist } = useSettings()
   const { setPercent } = useLaLocura()
+  const [draft, setDraft] = useState(settings)
+  const [persistDraft, setPersistDraft] = useState(persist)
+  const [justSaved, setJustSaved] = useState(false)
+
+  const dirty =
+    JSON.stringify(draft) !== JSON.stringify(settings) ||
+    persistDraft !== persist
+
+  function update(patch: Partial<Settings>) {
+    setDraft((d) => ({ ...d, ...patch }))
+    setJustSaved(false)
+  }
+
+  function onSave() {
+    save(draft)
+    setPersist(persistDraft)
+    setJustSaved(true)
+  }
 
   return (
     <div className="flex flex-col gap-6 rounded-3xl bg-white p-6 shadow">
@@ -47,7 +70,7 @@ export function SettingsPage() {
         <h3 className="text-xl font-bold">Presentation</h3>
         <NumberField
           label="Timer length (minutes)"
-          value={settings.timerMinutes}
+          value={draft.timerMinutes}
           min={1}
           max={120}
           onChange={(n) => update({ timerMinutes: n })}
@@ -59,7 +82,7 @@ export function SettingsPage() {
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
-            checked={settings.micEnabled}
+            checked={draft.micEnabled}
             onChange={(e) => update({ micEnabled: e.target.checked })}
           />
           <span>
@@ -67,33 +90,33 @@ export function SettingsPage() {
           </span>
         </label>
         <label className="flex items-center justify-between gap-4">
-          <span>Sensitivity ({settings.micSensitivity})</span>
+          <span>Sensitivity ({draft.micSensitivity})</span>
           <input
             type="range"
             min={0}
             max={100}
             aria-label="Microphone sensitivity"
-            value={settings.micSensitivity}
+            value={draft.micSensitivity}
             onChange={(e) => update({ micSensitivity: Number(e.target.value) })}
           />
         </label>
         <NumberField
           label="Seconds of loud noise before the % drops"
-          value={settings.micLoudSeconds}
+          value={draft.micLoudSeconds}
           min={1}
           max={60}
           onChange={(n) => update({ micLoudSeconds: n })}
         />
         <NumberField
           label="Seconds of quiet before the % rises"
-          value={settings.micQuietSeconds}
+          value={draft.micQuietSeconds}
           min={1}
           max={120}
           onChange={(n) => update({ micQuietSeconds: n })}
         />
         <NumberField
           label="Quiet reward (points)"
-          value={settings.micQuietStep}
+          value={draft.micQuietStep}
           min={0}
           max={20}
           onChange={(n) => update({ micQuietStep: n })}
@@ -108,10 +131,10 @@ export function SettingsPage() {
             <input
               type="text"
               maxLength={20}
-              value={settings.labels[key]}
+              value={draft.labels[key]}
               onChange={(e) =>
                 update({
-                  labels: { ...settings.labels, [key]: e.target.value },
+                  labels: { ...draft.labels, [key]: e.target.value },
                 })
               }
               className="w-48 rounded border p-1"
@@ -124,30 +147,30 @@ export function SettingsPage() {
         <h3 className="text-xl font-bold">La Locura chance</h3>
         <NumberField
           label="Starting %"
-          value={settings.startPercent}
+          value={draft.startPercent}
           min={0}
           max={100}
           onChange={(n) => update({ startPercent: n })}
         />
         <NumberField
           label="Positive button changes by"
-          value={settings.positiveStep}
+          value={draft.positiveStep}
           min={1}
           max={50}
           onChange={(n) => update({ positiveStep: n })}
         />
         <NumberField
           label="Negative button changes by"
-          value={settings.negativeStep}
+          value={draft.negativeStep}
           min={1}
           max={50}
           onChange={(n) => update({ negativeStep: n })}
         />
         <button
-          onClick={() => setPercent(settings.startPercent)}
+          onClick={() => setPercent(draft.startPercent)}
           className="self-start rounded-full bg-purple-100 px-4 py-1 font-semibold"
         >
-          Reset current % to {settings.startPercent}
+          Reset current % to {draft.startPercent}
         </button>
       </section>
 
@@ -156,7 +179,7 @@ export function SettingsPage() {
         <label className="flex items-center justify-between gap-4">
           <span>La Locura spots on the wheel</span>
           <select
-            value={settings.duckSlots}
+            value={draft.duckSlots}
             onChange={(e) => update({ duckSlots: Number(e.target.value) })}
             className="w-24 rounded border p-1"
           >
@@ -174,8 +197,11 @@ export function SettingsPage() {
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
-            checked={persist}
-            onChange={(e) => setPersist(e.target.checked)}
+            checked={persistDraft}
+            onChange={(e) => {
+              setPersistDraft(e.target.checked)
+              setJustSaved(false)
+            }}
           />
           <span>
             Remember settings and students on this device (up to 3 months)
@@ -186,11 +212,31 @@ export function SettingsPage() {
         </p>
       </section>
 
+      <div className="sticky bottom-2 flex items-center gap-4 rounded-full bg-purple-50 p-3 shadow">
+        <button
+          onClick={onSave}
+          disabled={!dirty}
+          className="rounded-full bg-purple-600 px-8 py-2 text-xl font-bold text-white disabled:opacity-50"
+        >
+          Save
+        </button>
+        <span role="status" className="text-sm text-gray-700">
+          {dirty
+            ? 'You have unsaved changes.'
+            : justSaved
+              ? 'Saved ✓'
+              : 'All changes saved.'}
+        </span>
+      </div>
+
       <div className="flex items-center justify-between">
         <Link to="/hub" className="underline">
           Back to menu
         </Link>
-        <button onClick={reset} className="rounded-full bg-gray-200 px-4 py-1">
+        <button
+          onClick={() => update(DEFAULT_SETTINGS)}
+          className="rounded-full bg-gray-200 px-4 py-1"
+        >
           Restore defaults
         </button>
       </div>

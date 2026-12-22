@@ -74,13 +74,13 @@ test('asks for students when the roster is empty', async ({ page }) => {
   await expect(page.getByText('Add your students first.')).toBeVisible()
 })
 
-test('wheel shows students and the configured number of duck sections', async ({
+test('wheel shows students and the default of 1 duck section', async ({
   page,
 }) => {
   await seed(page)
   await page.goto('./#/randomizer')
   await expect(page.getByTestId('slot-student')).toHaveCount(4)
-  await expect(page.getByTestId('slot-duck')).toHaveCount(2)
+  await expect(page.getByTestId('slot-duck')).toHaveCount(1)
 })
 
 test('spin reveals a student for 5 seconds, then resets and grays them out', async ({
@@ -88,7 +88,7 @@ test('spin reveals a student for 5 seconds, then resets and grays them out', asy
 }) => {
   await page.clock.install()
   await page.addInitScript(() => {
-    Math.random = () => 0.3
+    Math.random = () => 0.1
   })
   await seed(page, ['1'])
   await page.goto('./#/randomizer')
@@ -125,6 +125,7 @@ test('duck spots can be changed in Settings', async ({ page }) => {
   await seed(page)
   await page.goto('./#/settings')
   await page.getByLabel('La Locura spots on the wheel').selectOption('5')
+  await page.getByRole('button', { name: 'Save' }).click()
   await page.getByRole('link', { name: 'Back to menu' }).click()
   await page.getByRole('link', { name: 'Randomizer' }).click()
   await expect(page.getByTestId('slot-duck')).toHaveCount(5)
@@ -135,7 +136,7 @@ test('Try again closes the reveal right away and gives the turn to that student'
 }) => {
   await page.clock.install()
   await page.addInitScript(() => {
-    Math.random = () => 0.3
+    Math.random = () => 0.1
   })
   await seed(page, ['1'])
   await page.goto('./#/randomizer')

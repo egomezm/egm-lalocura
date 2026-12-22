@@ -32,17 +32,32 @@ test('settings are kept for the session and can persist on device', async ({
   await page.goto('./#/settings')
   await page.getByLabel('Timer length (minutes)').fill('7')
   await page.getByLabel('Positive button 1').fill('Hand Up')
+  await expect(page.getByRole('status')).toContainText('unsaved')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('status')).toContainText('Saved')
   await page.reload()
   await expect(page.getByLabel('Timer length (minutes)')).toHaveValue('7')
   await expect(page.getByLabel('Positive button 1')).toHaveValue('Hand Up')
 
   await page.getByLabel(/Remember settings/).check()
+  await page.getByRole('button', { name: 'Save' }).click()
   const stored = await page.evaluate(() =>
     localStorage.getItem('lalocura.data.settings'),
   )
   expect(stored).toContain('Hand Up')
   await page.getByLabel(/Remember settings/).uncheck()
+  await page.getByRole('button', { name: 'Save' }).click()
   expect(
     await page.evaluate(() => localStorage.getItem('lalocura.data.settings')),
   ).toBeNull()
+})
+
+test('unsaved settings are not applied until Save is pressed', async ({
+  page,
+}) => {
+  await page.goto('./#/settings')
+  await page.getByLabel('Timer length (minutes)').fill('9')
+  await page.getByRole('link', { name: 'Back to menu' }).click()
+  await page.getByRole('link', { name: 'Settings' }).click()
+  await expect(page.getByLabel('Timer length (minutes)')).toHaveValue('10')
 })

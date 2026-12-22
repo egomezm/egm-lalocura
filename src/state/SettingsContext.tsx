@@ -32,7 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   startPercent: 50,
   positiveStep: 5,
   negativeStep: 5,
-  duckSlots: 2,
+  duckSlots: 1,
   labels: {
     raisedHand: 'Raised Hand',
     quietFocus: 'Quiet Focus',
@@ -43,8 +43,7 @@ export const DEFAULT_SETTINGS: Settings = {
 
 interface SettingsState {
   settings: Settings
-  update: (patch: Partial<Settings>) => void
-  reset: () => void
+  save: (next: Settings) => void
   persist: boolean
   setPersist: (on: boolean) => void
 }
@@ -62,8 +61,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const value: SettingsState = {
     settings,
-    update: (patch) => setSettings((s) => ({ ...s, ...patch })),
-    reset: () => setSettings(DEFAULT_SETTINGS),
+    save: setSettings,
     persist,
     setPersist: (on) => {
       setPersistPref(on)
