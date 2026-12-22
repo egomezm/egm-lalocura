@@ -95,4 +95,4 @@ It is intentionally lightweight: student data stays in the browser (remembered o
 
 ## 7. Versioning & Conventions
 
-Major.Minor.Patch, shown in the footer (current 0.11.0). Commits go straight to `main` (no branches or PRs).
+Major.Minor.Patch, shown in the footer (current 0.11.1). Commits go straight to `main` (no branches or PRs).

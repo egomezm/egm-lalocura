@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { primeAudio } from '../randomizer/tick'
@@ -34,8 +35,9 @@ function Spinner(props: {
   ducks: number
   suffix: string
   noun: string
+  panel: (reset: { onReset: () => void; canReset: boolean }) => ReactNode
 }) {
-  const { students, ducks, suffix, noun } = props
+  const { students, ducks, suffix, noun, panel } = props
   const { persist } = useSettings()
   const settings = { duckSlots: ducks }
   const [pickedIds, setPickedIds] = useState<string[]>(() =>
@@ -138,11 +140,6 @@ function Spinner(props: {
           >
             Spin
           </button>
-          {pickedIds.length > 0 && phase === 'idle' && (
-            <button onClick={startOver} className="btn-soft px-4 py-2">
-              Reset picks
-            </button>
-          )}
         </div>
       )}
 
@@ -177,9 +174,15 @@ function Spinner(props: {
           </button>
         </div>
       )}
+      {panel({
+        onReset: startOver,
+        canReset: pickedIds.length > 0 && phase === 'idle',
+      })}
     </div>
   )
 }
+
+const ICON_BTN = 'h-6 w-6 rounded text-base font-bold leading-none text-white'
 
 type Mode = 'students' | 'activities'
 
@@ -210,93 +213,134 @@ export function Randomizer() {
     [activities],
   )
 
+  function edit(fn: (d: string[]) => string[]) {
+    setDraft(fn)
+    setJustSaved(false)
+  }
+
   function onSave() {
     setActivities(unique)
     setDraft(unique)
     setJustSaved(true)
   }
 
+  const [open, setOpen] = useState(false)
+
+  const panel = (reset?: { onReset: () => void; canReset: boolean }) => (
+    <section className="w-full max-w-md self-center">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between rounded-lg bg-white/10 px-3 py-2 text-left font-bold"
+      >
+        <span>Options</span>
+        <span aria-hidden>{open ? '▾' : '▸'}</span>
+      </button>
+      {open && (
+        <div
+          data-testid="options-panel"
+          className="mt-2 flex flex-col gap-3 text-sm"
+        >
+          <label className="flex items-center gap-2">
+            <span className="font-semibold">Spin for:</span>
+            <select
+              value={mode}
+              aria-label="Spin for"
+              onChange={(e) => setMode(e.target.value as Mode)}
+              className="rounded border p-1"
+            >
+              <option value="students">Students</option>
+              <option value="activities">Activities</option>
+            </select>
+          </label>
+
+          {reset && (
+            <button
+              onClick={reset.onReset}
+              disabled={!reset.canReset}
+              className="btn-soft self-start px-3 py-1 disabled:opacity-50"
+            >
+              Reset picks
+            </button>
+          )}
+
+          {mode === 'activities' && (
+            <div data-testid="activity-editor" className="flex flex-col gap-1">
+              <h3 className="font-bold">Activities</h3>
+              {draft.length === 0 && (
+                <button
+                  aria-label="Add activity"
+                  onClick={() => edit(() => [''])}
+                  className={`${ICON_BTN} bg-green-500`}
+                >
+                  +
+                </button>
+              )}
+              {draft.map((a, i) => (
+                <div key={i} className="flex items-center gap-1">
+                  <input
+                    type="text"
+                    aria-label={`Activity ${i + 1}`}
+                    maxLength={30}
+                    value={a}
+                    onChange={(e) =>
+                      edit((d) =>
+                        d.map((x, j) => (j === i ? e.target.value : x)),
+                      )
+                    }
+                    className="w-44 rounded border px-2 py-0.5"
+                  />
+                  <button
+                    aria-label={`Add activity after ${i + 1}`}
+                    onClick={() =>
+                      edit((d) => [...d.slice(0, i + 1), '', ...d.slice(i + 1)])
+                    }
+                    className={`${ICON_BTN} bg-green-500`}
+                  >
+                    +
+                  </button>
+                  <button
+                    aria-label={`Remove activity ${i + 1}`}
+                    onClick={() => edit((d) => d.filter((_, j) => j !== i))}
+                    className={`${ICON_BTN} bg-red-500`}
+                  >
+                    −
+                  </button>
+                </div>
+              ))}
+              <div className="mt-1 flex items-center gap-3">
+                <button
+                  onClick={onSave}
+                  disabled={!dirty}
+                  className="btn px-4 py-0.5 font-bold text-white disabled:opacity-50"
+                >
+                  Save
+                </button>
+                <span role="status" className="text-slate-300">
+                  {dirty ? 'Unsaved changes' : justSaved ? 'Saved ✓' : ''}
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  )
+
   return (
     <div className="flex flex-col gap-4 card p-6">
       <h2 className="text-center text-3xl font-bold">Randomizer</h2>
-      <label className="flex items-center justify-center gap-3">
-        <span className="font-semibold">Spin for:</span>
-        <select
-          value={mode}
-          aria-label="Spin for"
-          onChange={(e) => setMode(e.target.value as Mode)}
-          className="rounded border p-2 text-lg"
-        >
-          <option value="students">Students</option>
-          <option value="activities">Activities</option>
-        </select>
-      </label>
-
-      {mode === 'activities' && (
-        <section
-          data-testid="activity-editor"
-          className="mx-auto flex w-full max-w-md flex-col gap-2"
-        >
-          <h3 className="text-xl font-bold">Activities</h3>
-          {draft.map((a, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <input
-                type="text"
-                aria-label={`Activity ${i + 1}`}
-                maxLength={30}
-                value={a}
-                onChange={(e) => {
-                  setDraft((d) =>
-                    d.map((x, j) => (j === i ? e.target.value : x)),
-                  )
-                  setJustSaved(false)
-                }}
-                className="flex-1 rounded border p-1"
-              />
-              <button
-                aria-label={`Remove activity ${i + 1}`}
-                onClick={() => {
-                  setDraft((d) => d.filter((_, j) => j !== i))
-                  setJustSaved(false)
-                }}
-                className="btn-soft h-9 w-9 text-xl font-bold"
-              >
-                −
-              </button>
-            </div>
-          ))}
-          <div className="flex items-center gap-3">
-            <button
-              aria-label="Add activity"
-              onClick={() => {
-                setDraft((d) => [...d, ''])
-                setJustSaved(false)
-              }}
-              className="btn-soft h-9 w-9 text-xl font-bold"
-            >
-              +
-            </button>
-            <button
-              onClick={onSave}
-              disabled={!dirty}
-              className="btn px-6 py-1 font-bold text-white disabled:opacity-50"
-            >
-              Save
-            </button>
-            <span role="status" className="text-sm text-slate-300">
-              {dirty ? 'Unsaved changes' : justSaved ? 'Saved ✓' : ''}
-            </span>
-          </div>
-        </section>
-      )}
 
       {mode === 'students' && students.length === 0 ? (
-        <div className="text-center">
-          <p className="mt-2 text-lg">Add your students first.</p>
-          <Link to="/upload" className="mt-4 inline-block text-xl underline">
-            Go to Students
-          </Link>
-        </div>
+        <>
+          <div className="text-center">
+            <p className="mt-2 text-lg">Add your students first.</p>
+            <Link to="/upload" className="mt-4 inline-block text-xl underline">
+              Go to Students
+            </Link>
+          </div>
+          {panel()}
+        </>
       ) : mode === 'students' ? (
         <Spinner
           key="students"
@@ -304,9 +348,13 @@ export function Randomizer() {
           ducks={settings.duckSlots}
           suffix=""
           noun="students"
+          panel={panel}
         />
       ) : activities.length === 0 ? (
-        <p className="text-center text-lg">Add at least one activity.</p>
+        <>
+          <p className="text-center text-lg">Add at least one activity.</p>
+          {panel()}
+        </>
       ) : (
         <Spinner
           key={`activities:${activities.join('|')}`}
@@ -314,6 +362,7 @@ export function Randomizer() {
           ducks={0}
           suffix="-activities"
           noun="activities"
+          panel={panel}
         />
       )}
 

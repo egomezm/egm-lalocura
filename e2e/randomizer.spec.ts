@@ -210,6 +210,8 @@ test('Activities mode lists defaults and lets you add and remove, saved on Save'
 }) => {
   await seed(page)
   await page.goto('./#/randomizer')
+  await expect(page.getByLabel('Spin for')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Options' }).click()
   await expect(page.getByLabel('Spin for')).toHaveValue('students')
   await page.getByLabel('Spin for').selectOption('activities')
   await expect(page.getByTestId('slot-student')).toHaveCount(6)
@@ -218,7 +220,7 @@ test('Activities mode lists defaults and lets you add and remove, saved on Save'
   )
 
   await page.getByLabel('Remove activity 6').click()
-  await page.getByRole('button', { name: 'Add activity' }).click()
+  await page.getByRole('button', { name: 'Add activity after 5' }).click()
   await page.getByLabel('Activity 6', { exact: true }).fill('Art')
   await expect(page.getByTestId('slot-student')).toHaveCount(6)
   await page.getByRole('button', { name: 'Save' }).click()
@@ -227,10 +229,26 @@ test('Activities mode lists defaults and lets you add and remove, saved on Save'
   ).toHaveCount(1)
 
   await page.reload()
+  await page.getByRole('button', { name: 'Options' }).click()
   await expect(page.getByLabel('Spin for')).toHaveValue('activities')
   await expect(page.getByLabel('Activity 6', { exact: true })).toHaveValue(
     'Art',
   )
   await page.getByLabel('Spin for').selectOption('students')
   await expect(page.getByTestId('slot-student')).toHaveCount(4)
+})
+
+test('Options is collapsed by default, toggles, and holds Reset picks', async ({
+  page,
+}) => {
+  await seed(page, ['1'])
+  await page.goto('./#/randomizer')
+  const header = page.getByRole('button', { name: 'Options' })
+  await expect(header).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Reset picks' })).toHaveCount(0)
+  await header.click()
+  await page.getByRole('button', { name: 'Reset picks' }).click()
+  await expect(page.locator('[data-picked="true"]')).toHaveCount(0)
+  await header.click()
+  await expect(page.getByTestId('options-panel')).toHaveCount(0)
 })
